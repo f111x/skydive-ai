@@ -58,6 +58,9 @@ export type Dataset = { columns: string[]; rows: DatasetRow[]; lastCheckedAt?: s
 export type CapabilityRunContext = {
   params: Record<string, string | number | boolean | string[]>;
   dataset?: Dataset;
+  /** Progress the runner reports back to the tool surface: a stage name and a
+   * 0-100 percentage, or null when the stage has no determinate progress. */
+  onProgress?: (stage: string, pct: number | null) => void;
 };
 
 export type CapabilityResult = {
@@ -69,6 +72,10 @@ export type CapabilityResult = {
   text?: string;
   value?: { label: string; value: string; status?: string };
   table?: Dataset & { total: number };
+  /** Anything the tool surface needs beyond the contract's own fields (e.g.
+   * the detection boxes a marker overlay is drawn from). The contract never
+   * reads it; the tool that owns the surface does. */
+  raw?: unknown;
 };
 
 export type CapabilityRunner = (

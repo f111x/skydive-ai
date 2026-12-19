@@ -12,31 +12,18 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Dropzone, Field, Fields, PrimaryAction, ToolFrame } from "@/components/Layout";
+import { capabilityRunners } from "@/lib/capabilities";
+import type { GuidanceRaw } from "@/lib/skydive-guidance-runner";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
-import {
-  buildReport,
-  filterDetections,
-  instructionPhrase,
-  makeLabels,
-  modelBoxToDetectionBox,
-  type Detection,
-} from "./skydive-engine";
 
-const MODEL_URL = "https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2";
-const MODEL_NAME = "Xenova/owlvit-base-patch32";
+const CAPABILITY_ID = "skydive-guidance";
+const OPERATION = "detect-and-mark";
 
 type Phase = "idle" | "working" | "success" | "error";
 
-type Marked = { index: number; label: string; score: number; x: number; y: number; w: number; h: number };
-
-type Result = {
-  marked: Marked[];
-  nextStep: string;
-  script: string;
-  hasMatch: boolean;
-  imgW: number;
-  imgH: number;
-};
+// The rich half of the result the runner returns, read back from CapabilityResult.raw:
+// the numbered boxes the markers are drawn on, plus the next-step line and the script.
+type Result = GuidanceRaw;
 
 export default function SkydiveGuidanceTool({ t }: { t: UiStrings }) {
   const [file, setFile] = useState<File | null>(null);
@@ -87,15 +74,6 @@ export default function SkydiveGuidanceTool({ t }: { t: UiStrings }) {
     [previewUrl],
   );
 
-  const loadImage = useCallback((url: string): Promise<HTMLImageElement> => {
-    return new Promise((resolve, reject) => {
-      const img = new Image();
-      img.onload = () => resolve(img);
-      img.onerror = () => reject(new Error("image"));
-      img.src = url;
-    });
-  }, []);
-
   const run = useCallback(async () => {
     if (phase === "working") return;
     if (!hasFile) {
@@ -115,50 +93,34 @@ export default function SkydiveGuidanceTool({ t }: { t: UiStrings }) {
     setProgress(null);
     setPhase("working");
     try {
-      // The model and its ~155 MB weights load into the browser on this first
-      // run (the cached copy serves later runs). Never on the server.
-      const mod = (await import(/* webpackIgnore: true */ /* @vite-ignore */ MODEL_URL)) as {
-        pipeline: (task: string, model: string, options?: Record<string, unknown>) => Promise<(image: HTMLImageElement, opts: Record<string, unknown>) => Promise<Array<{ score: number; label: string; bbox: Record<string, number> }>>>;
-      };
-      const model = await mod.pipeline("object-detection", MODEL_NAME, {
-        progress_callback: (p: { status?: string; loaded?: number; total?: number }) => {
-          if (p.status === "progress" && p.total && p.loaded != null) {
-            setProgress(Math.max(1, Math.min(99, Math.round((p.loaded / p.total) * 100))));
-          }
+      // The whole pipeline runs through the capability runner, so the product
+      // and the capability contract share one implementation. The model loads
+      // in the visitor's browser and nothing runs on a server.
+      const res = await capabilityRunners[CAPABILITY_ID](
+        { screenshot: file, instruction, threshold: String(threshold) },
+        {
+          params: { instruction, threshold: String(threshold) },
+          onProgress: (stage, pct) => {
+            if (stage === "model" || stage === "detect") setStage(stage);
+            setProgress(pct);
+          },
         },
-      });
-      const image = await loadImage(previewUrl as string);
-      setStage("detect");
-      setProgress(null);
-      const labels = makeLabels(instruction);
-      const raw = await model(image, { text_labels: labels, threshold });
-      const imgW = image.naturalWidth || image.width;
-      const imgH = image.naturalHeight || image.height;
-      const detections: Detection[] = (raw || [])
-        .filter((d) => d && typeof d.score === "number")
-        .map((d) => ({
-          label: String(d.label ?? ""),
-          score: d.score,
-          box: modelBoxToDetectionBox(d.bbox || {}, imgW, imgH),
-        }));
-      const kept = filterDetections(detections, threshold);
-      const report = buildReport(instruction, kept);
-      setResult({
-        marked: kept.map((d, index) => ({ index: index + 1, label: d.label, score: d.score, x: d.box.x, y: d.box.y, w: d.box.w, h: d.box.h })),
-        nextStep: report.nextStep,
-        script: report.script,
-        hasMatch: report.hasMatch,
-        imgW,
-        imgH,
-      });
-      setPhase("success");
+      );
+      const marked = res.raw as Result | undefined;
+      if (res.status === "success" && marked) {
+        setResult(marked);
+        setPhase("success");
+      } else {
+        setPhase("error");
+        setErrorCode("provider_error");
+      }
     } catch {
       setPhase("error");
       setErrorCode("provider_error");
     } finally {
       runRef.current = false;
     }
-  }, [phase, hasFile, hasInstruction, instruction, threshold, previewUrl, loadImage]);
+  }, [phase, hasFile, hasInstruction, instruction, threshold, file]);
 
   const copyScript = useCallback(async () => {
     if (!result) return;
@@ -315,7 +277,7 @@ export default function SkydiveGuidanceTool({ t }: { t: UiStrings }) {
   ) : null;
 
   return (
-    <div className="skydive-tool-wrap" data-capability="skydive-guidance" data-operation="">
+    <div className="skydive-tool-wrap" data-capability={CAPABILITY_ID} data-operation={OPERATION}>
       <ToolFrame
         id="guidance"
         label={t.toolScreenshotLabel}
