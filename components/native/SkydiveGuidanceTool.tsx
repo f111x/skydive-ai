@@ -232,7 +232,7 @@ export default function SkydiveGuidanceTool({ t }: { t: UiStrings }) {
   ) : null;
 
   const inputEl = (
-    <div className="skydive-inputs" data-capability="skydive-guidance">
+    <div className="skydive-inputs">
       <Dropzone
         over={dragging}
         choose={t.toolChooseFile}
@@ -315,7 +315,7 @@ export default function SkydiveGuidanceTool({ t }: { t: UiStrings }) {
   ) : null;
 
   return (
-    <div className="skydive-tool-wrap">
+    <div className="skydive-tool-wrap" data-capability="skydive-guidance" data-operation="">
       <ToolFrame
         id="guidance"
         label={t.toolScreenshotLabel}

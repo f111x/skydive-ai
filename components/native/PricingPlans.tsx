@@ -55,23 +55,15 @@ export default function PricingPlans({ copy, ctas }: { copy: CopyItem[]; ctas: C
 
   return (
     <div className="pricing-wrap">
-      <div className="billing-toggle" role="group" aria-label="Billing period">
-        <button
-          type="button"
-          className={annual ? "" : "billing-toggle-active"}
-          aria-pressed={!annual}
-          onClick={() => setAnnual(false)}
-        >
+      <div className="ss-plan-periods" role="radiogroup" aria-label="Billing period">
+        <label>
+          <input type="radio" name="billing" value="month" checked={!annual} onChange={() => setAnnual(false)} />
           Monthly
-        </button>
-        <button
-          type="button"
-          className={annual ? "billing-toggle-active" : ""}
-          aria-pressed={annual}
-          onClick={() => setAnnual(true)}
-        >
-          Yearly <span className="billing-save">save 17%</span>
-        </button>
+        </label>
+        <label>
+          <input type="radio" name="billing" value="year" checked={annual} onChange={() => setAnnual(true)} />
+          Yearly <span>save 17%</span>
+        </label>
       </div>
 
       <div className="plan-grid">
@@ -97,14 +89,13 @@ export default function PricingPlans({ copy, ctas }: { copy: CopyItem[]; ctas: C
             {p.badge && <p className="plan-badge">{p.badge}</p>}
             <p className="plan-name">{p.name}</p>
             <p className="plan-price">
-              <span className="plan-amount billing-monthly">{p.monthly}</span>
-              <span className="plan-amount billing-annual">{p.annual}</span>
+              <span className="plan-amount" hidden={annual}>{p.monthly}</span>
+              <span className="plan-amount" hidden={!annual}>{p.annual}</span>
               <span className="plan-period">per month</span>
             </p>
-            <p className="plan-billed billing-annual">{p.billed}</p>
+            <p className="plan-billed" hidden={!annual}>{p.billed}</p>
             <p className="plan-body">{byTitle.get(p.name) ?? ""}</p>
-            <p className="plan-cta plan-cta-soon billing-monthly">Coming soon</p>
-            <p className="plan-cta plan-cta-soon billing-annual">Coming soon</p>
+            <p className="plan-cta plan-cta-soon">Coming soon</p>
           </article>
         ))}
 
