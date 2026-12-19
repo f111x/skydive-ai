@@ -1,0 +1,139 @@
+{
+  "title": "Privacy Policy - Skydive AI",
+  "description": "What Skydive AI receives, where each part runs, how long it is kept, and how to ask for it back. Free runs stay on your device; paid cloud analyses are used once.",
+  "h1": "Privacy policy",
+  "heroText": "This page says what the site receives from you, where each part of it runs, how long it is kept, and how to ask for it back. It covers both ways the tool runs: the free detection on your own device, and the paid cloud reading of a screenshot.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-we-receive",
+      "title": "What we receive, and why",
+      "body": "Three categories, and nothing else. The table is the whole list.",
+      "table": {
+        "caption": "The data the site receives, checked 19 Dec 2026",
+        "columns": [
+          "What",
+          "Why we take it",
+          "Where it runs",
+          "How long it is kept"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "A screenshot and the instruction you type into the tool",
+              "to do the screen analysis you asked for",
+              "your own browser for the free path; the site's server for a paid cloud analysis",
+              "only for that request, not kept after it"
+            ],
+            "status": "working",
+            "recordKey": "privacy-screenshot"
+          },
+          {
+            "cells": [
+              "The address you give at sign-up or checkout",
+              "to give you the plan you bought and to talk about billing",
+              "the account and payment records",
+              "for as long as the account or the billing record exists"
+            ],
+            "status": "working",
+            "recordKey": "privacy-account"
+          },
+          {
+            "cells": [
+              "The address you give on the contact form",
+              "to answer the message you sent",
+              "the message you send us",
+              "until it has been answered and closed"
+            ],
+            "status": "working",
+            "recordKey": "privacy-contact"
+          }
+        ],
+        "lastCheckedAt": "2026-12-19"
+      }
+    },
+    {
+      "id": "where-each-path-runs",
+      "title": "Free run and cloud run",
+      "body": "The two paths treat your screenshot differently, and it is worth knowing which one you are on.",
+      "items": [
+        {
+          "title": "The free run never uploads",
+          "body": "Detection runs in your browser on your own device, so the file is never sent anywhere. That is what the [tool](/) does."
+        },
+        {
+          "title": "A paid cloud analysis is sent once",
+          "body": "Pro, Studio and the one-time pack read the screenshot on the site's server for that one request, and the size limit follows the [plan you buy](/pricing/): 20 MB free, 50 MB on a paid plan."
+        }
+      ]
+    },
+    {
+      "id": "your-rights",
+      "title": "Your rights",
+      "body": "These are the same whether you are a passer-by or a subscriber, and none of them costs anything.",
+      "items": [
+        {
+          "title": "Access and a copy",
+          "body": "Ask to see what the site holds about you, and to have it in a portable form."
+        },
+        {
+          "title": "Correction",
+          "body": "Ask for something held about you to be fixed."
+        },
+        {
+          "title": "Deletion",
+          "body": "Ask for it to be removed, including the screenshot of a cloud analysis."
+        },
+        {
+          "title": "Complain to your authority",
+          "body": "If we cannot settle it here, the UK Information Commissioner's Office and the data protection authority of your country both take these requests."
+        },
+        {
+          "title": "No fee",
+          "body": "These requests cost nothing. A deletion request is treated the same way as any other message."
+        }
+      ]
+    },
+    {
+      "id": "boundaries",
+      "title": "What this policy does not cover",
+      "body": "Four boundaries, so the page does not imply more than it does.",
+      "items": [
+        {
+          "title": "Independent of the brands it names",
+          "body": "Skydive AI is an independent tool. It is not affiliated with, endorsed by or connected to OpenAI, ChatGPT, ChatGPT Skydive or skydiveai.pro."
+        },
+        {
+          "title": "No non-essential cookies",
+          "body": "There are none. Nothing here sets a tracking cookie, so there is nothing to consent to."
+        },
+        {
+          "title": "No warranty",
+          "body": "The numbered guidance is a reading of a screenshot, not advice. The site does not promise a particular result."
+        },
+        {
+          "title": "No desktop app",
+          "body": "This is a browser tool. Nothing here describes a downloadable client or a background service."
+        }
+      ]
+    },
+    {
+      "id": "write-to-us",
+      "title": "How to write",
+      "body": "Use the form on the [contact page](/contact/). Write what you are asking about, and for a deletion request say what should go. It costs nothing."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Files processed in the cloud are uploaded to the operator's own storage. The switch beside the upload control is on by default: while it is on, a file is kept for at most 7 days, used only to test and improve this tool's quality, shared with no one else, and then deleted automatically with the deletion checked; with it off, the file is deleted as soon as the job finishes. Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": "https://site.example/privacy/",
+    "url": "https://site.example/privacy/",
+    "name": "Privacy Policy - Skydive AI",
+    "description": "What Skydive AI receives, where each part runs, how long it is kept, and how to ask for it back."
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "title": "Terms of Use - Skydive AI",
+  "description": "What Skydive AI does, what the free on-device and paid cloud analysis cover, acceptable use, screenshot handling, and how this independent site limits liability.",
+  "h1": "Terms of Use",
+  "heroText": "These terms set the rules for using Skydive AI as it works today. You agree to them when you use the site, and they cover the analysis, the paid plans, the screenshots you send and the limits on what you may do.",
+  "ctas": [
+    {
+      "label": "Use the free analysis",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-skydive-ai-does",
+      "title": "What Skydive AI does",
+      "body": "Skydive AI guides computer use. You give it a screenshot, from an upload or from screen sharing, plus a short instruction such as 'find the Save button', and it marks the places on the image and tells you the next step.",
+      "items": [
+        {
+          "title": "Numbered markers and a next step",
+          "body": "The image comes back with numbered markers on the things it found, a next-step sentence, and a copyable script for the action."
+        },
+        {
+          "title": "Free analysis, on your device",
+          "body": "The free tier runs the analysis in your browser, so the screenshot never leaves your device and nothing is uploaded."
+        },
+        {
+          "title": "Paid plans add a cloud analysis",
+          "body": "A paid plan runs the same job on a stronger cloud vision model, which understands the instruction and returns precise markers and a correct script. Each cloud screen analysis is one credit."
+        },
+        {
+          "title": "It runs in a recent desktop browser",
+          "body": "It works in Chrome or Edge on Windows 11 or macOS, with no install."
+        }
+      ]
+    },
+    {
+      "id": "plans-accounts-money",
+      "title": "Plans, accounts and money",
+      "body": "Signing in comes with buying a paid plan, and the free analysis needs no account, no card and no daily count. The plans, prices and one-time credit packs are set out on the [pricing page](/pricing/).",
+      "items": [
+        {
+          "title": "The free path stays free",
+          "body": "There is no free cloud trial, taste or credit. Cloud analysis is sold on the paid plans only."
+        },
+        {
+          "title": "Pro and Studio",
+          "body": "Studio is the business premium plan, sized for a team that guides many screens a month."
+        }
+      ]
+    },
+    {
+      "id": "acceptable-use",
+      "title": "What you must not do",
+      "body": "The site's rules follow the law and the platforms' terms. Keep the analysis to screenshots you have the right to use, and do not push the tool past the access a normal user has.",
+      "items": [
+        {
+          "title": "No access-control workarounds",
+          "body": "Do not use it to get past a login, paywall or access control you are not allowed through."
+        },
+        {
+          "title": "No material you do not own",
+          "body": "Do not send private, leaked or infringing material. The tool is not for taking someone else's screens without rights."
+        },
+        {
+          "title": "No impersonation",
+          "body": "Do not claim to be another company, or that you are affiliated with a brand you are not."
+        },
+        {
+          "title": "One account per person",
+          "body": "Do not resell access or share one paid plan across many people."
+        }
+      ]
+    },
+    {
+      "id": "your-screenshots",
+      "title": "Your screenshots and your data",
+      "body": "Your screenshots stay yours. A paid cloud analysis sends your screenshot to our server so the cloud model can read it, and the wider rules are in the [privacy policy](/privacy/)."
+    },
+    {
+      "id": "no-warranty",
+      "title": "No warranty",
+      "body": "Skydive AI is provided as it is, with no guarantee that a marker, next step or script is correct. Check a result that changes money, an account or a file before you act on it."
+    },
+    {
+      "id": "independent-site",
+      "title": "An independent site",
+      "body": "Skydive AI is an independent site run by its owner, not a company product and not affiliated with OpenAI or any other company named here. Product and company names belong to their owners."
+    },
+    {
+      "id": "changes-and-questions",
+      "title": "Changes and questions",
+      "body": "We update these terms as the tool changes. Questions, a deletion request or a billing issue go to the [contact page](/contact/).",
+      "items": [
+        {
+          "title": "Related pages",
+          "body": "The [refund policy](/refund/) covers what is refunded, and the [cookie policy](/cookies/) lists what the site stores."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Terms of Use",
+    "author": {
+      "@type": "Organization",
+      "name": "Skydive AI"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Skydive AI"
+    },
+    "inLanguage": "en",
+    "description": "What Skydive AI does, what the free on-device and paid cloud analysis cover, acceptable use, screenshot handling, and how this independent site limits liability."
+  }
+}

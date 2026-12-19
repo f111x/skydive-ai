@@ -1,0 +1,96 @@
+{
+  "title": "Skydive AI Contact: Report a Wrong Marker or a Billing Question",
+  "description": "Write to Skydive AI about a marker that looks wrong, a screen it could not guide you through, or a Pro or Studio billing question. Include the instruction you typed.",
+  "h1": "Contact Skydive AI",
+  "heroText": "Every message goes to the owner of this site through the form on this page. Write what the tool got wrong and what you expected instead; the message is not left in a queue.",
+  "ctas": [
+    {
+      "label": "Send the details",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "write-about",
+      "title": "What to write about",
+      "body": "Four questions get answered, and one request that is handled the same way.",
+      "items": [
+        {
+          "title": "A marker that looks wrong",
+          "body": "The number landed on the wrong control, or a step it gave you does not match your screen."
+        },
+        {
+          "title": "A screen it could not guide you through",
+          "body": "A dense menu, an icon-only toolbar, or a control with no label at all."
+        },
+        {
+          "title": "A feature you needed",
+          "body": "A step the tool should take next, a format you could not get out, or a screen it should handle."
+        },
+        {
+          "title": "A billing question",
+          "body": "A charge on a Pro or Studio [plan](/pricing/), a credit balance you disagree with, or a pack you bought and cannot find."
+        },
+        {
+          "title": "A privacy or deletion request",
+          "body": "What to remove about how a screenshot was handled. The rules are in the [privacy policy](/privacy/), and the request costs nothing."
+        }
+      ]
+    },
+    {
+      "id": "what-to-include",
+      "title": "What to include",
+      "body": "Three lines make a message actionable. Skip them and the tool cannot reproduce what you saw.",
+      "items": [
+        {
+          "title": "The instruction you typed",
+          "body": "Word for word, since [the tool](/) follows that line."
+        },
+        {
+          "title": "The result you expected",
+          "body": "Which control you wanted numbered, and what the next step should have been."
+        },
+        {
+          "title": "A screenshot if you are willing",
+          "body": "Free runs never upload a file, so attach one here only if you want us to look at that exact screen. It is not required."
+        },
+        {
+          "title": "For billing, the plan and the date",
+          "body": "Which plan was charged and when, so the charge can be matched to your account."
+        }
+      ]
+    },
+    {
+      "id": "cannot-help",
+      "title": "What this form does not handle",
+      "body": "Two boundaries, so you do not wait on an answer that is not coming.",
+      "items": [
+        {
+          "title": "It will not click for you",
+          "body": "The tool numbers and explains; it does not take your mouse or run a step on your machine. A request to do that is a design choice, not a bug."
+        },
+        {
+          "title": "It is not support for other products",
+          "body": "Questions about OpenAI's own plans, or about another vendor's desktop app, go to that vendor. This site is independent of both."
+        },
+        {
+          "title": "One way in, one way out",
+          "body": "The form is the only way to reach the site, and a reply goes to the address you type into it."
+        }
+      ]
+    },
+    {
+      "id": "send-it",
+      "title": "Send it now",
+      "body": "The form is beside these notes. Send the details."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    "name": "Contact Skydive AI",
+    "url": "https://site.example/contact/",
+    "description": "Contact the owner of Skydive AI about a wrong marker, a missing feature or a billing question."
+  }
+}

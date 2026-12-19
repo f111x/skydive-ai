@@ -1,0 +1,232 @@
+{
+  "title": "Skydive AI Pricing: Free Browser Plan, Pro & Studio",
+  "description": "Skydive AI pricing: free browser guidance, Pro at $18 a month for 100 cloud analyses, Studio at $45 for 300, or 30 credits for $8 once. Yearly saves 17%.",
+  "h1": "Skydive AI pricing",
+  "heroText": "Plans for people who get lost in a new interface. Free use runs on your own device with no sign-in; the paid plans add the cloud reading of your instruction and a monthly allowance, and the one-time pack is for the people who will never subscribe. The [free path](/) is a real tool, not a preview.",
+  "ctas": [
+    {
+      "label": "Use it free",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "The four plans",
+      "body": "In the order most people buy them, each named for who it suits.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "$0 — a real result on your own device: numbered markers, a next-step line and a basic click script, with no sign-in, no card and nothing to install."
+        },
+        {
+          "title": "Pro · Recommended",
+          "body": "$18 a month, or $180 a year at about $15 a month. Your instruction actually gets followed: a stronger cloud model numbers the right control on a busy screen and writes the script to match."
+        },
+        {
+          "title": "Studio",
+          "body": "$45 a month, or $450 a year at about $37.50 a month. The same cloud reading at a larger allowance, for the months you guide several screens in a row or work through a batch."
+        },
+        {
+          "title": "30 credits",
+          "body": "$8 once, no subscription and no renewal. 30 credits at $0.267 a credit, and they never expire — pay once and use them whenever the screen gets confusing."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "What changes between the plans",
+      "body": "Every row that differs, so the choice is arithmetic instead of marketing.",
+      "table": {
+        "caption": "Skydive AI plans compared, checked 19 Dec 2026",
+        "columns": [
+          "Free",
+          "Pro",
+          "Studio",
+          "30 credits"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "What you pay",
+              "Free",
+              "$18 a month, or $180 a year billed once",
+              "$45 a month, or $450 a year billed once"
+            ],
+            "status": "working",
+            "recordKey": "pricing-pay"
+          },
+          {
+            "cells": [
+              "Cloud screen analyses",
+              "Not included",
+              "100 each month",
+              "300 each month"
+            ],
+            "status": "working",
+            "recordKey": "pricing-cloud-analyses"
+          },
+          {
+            "cells": [
+              "What reads the screenshot",
+              "A detection model on your device",
+              "A stronger cloud model",
+              "A stronger cloud model"
+            ],
+            "status": "working",
+            "recordKey": "pricing-reader"
+          },
+          {
+            "cells": [
+              "Next-step text",
+              "A short line from the step it found",
+              "Tailored to your instruction",
+              "Tailored to your instruction"
+            ],
+            "status": "working",
+            "recordKey": "pricing-next-step"
+          },
+          {
+            "cells": [
+              "Copyable script",
+              "A basic click script",
+              "AppleScript, PowerShell or Bash",
+              "AppleScript, PowerShell or Bash"
+            ],
+            "status": "working",
+            "recordKey": "pricing-script"
+          },
+          {
+            "cells": [
+              "Credits when they run out",
+              "Does not apply",
+              "Reset each month",
+              "Reset each month"
+            ],
+            "status": "working",
+            "recordKey": "pricing-credit-expiry"
+          },
+          {
+            "cells": [
+              "Screenshot size",
+              "Up to 20 MB",
+              "Up to 50 MB",
+              "Up to 50 MB"
+            ],
+            "status": "working",
+            "recordKey": "pricing-size"
+          },
+          {
+            "cells": [
+              "Sign-in",
+              "None",
+              "Comes with buying",
+              "Comes with buying"
+            ],
+            "status": "working",
+            "recordKey": "pricing-sign-in"
+          },
+          {
+            "cells": [
+              "Price per credit",
+              "Free on your device",
+              "$0.18",
+              "$0.15"
+            ],
+            "status": "working",
+            "recordKey": "pricing-per-credit"
+          },
+          {
+            "cells": [
+              "Stopping",
+              "Nothing to stop",
+              "Cancel anytime",
+              "Cancel anytime"
+            ],
+            "status": "working",
+            "recordKey": "pricing-stopping"
+          }
+        ],
+        "lastCheckedAt": "2026-12-19"
+      }
+    },
+    {
+      "id": "trust",
+      "title": "How the money moves",
+      "body": "Card payments run through Stripe, and one-time packs never renew. A billing question the cards do not answer goes to [the contact page](/contact/), and how a screenshot is handled is in the [privacy policy](/privacy/)."
+    },
+    {
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "Four answers on paying, cancelling and what happens to a balance. Nothing here changes the plan list above."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I try the cloud reading without paying?",
+      "answer": "No. There is no free cloud credit, trial or taste. The free path is the detection that runs on your own device, and it finishes every run. The cloud reading of your instruction is sold only, on Pro, Studio or the one-time pack."
+    },
+    {
+      "question": "What happens if I cancel a yearly plan?",
+      "answer": "You keep 100 or 300 analyses a month for as long as the year you paid for runs, then the plan stops. Nothing renews unless you buy it again."
+    },
+    {
+      "question": "Do unused credits roll over?",
+      "answer": "A subscription balance resets at the start of each month, so what you do not use does not add to the next month's 100 or 300. The one-time pack has no reset at all, so its 30 credits sit until you spend them."
+    },
+    {
+      "question": "Which payment methods do you take?",
+      "answer": "Cards through Stripe, at checkout. One-time packs never renew, and a subscription renews at its own rate until you cancel it."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://site.example/pricing/",
+        "url": "https://site.example/pricing/",
+        "name": "Skydive AI Pricing: Free Browser Plan, Pro & Studio",
+        "description": "Free browser screenshot guidance, Pro and Studio monthly subscriptions, and a one-time credit pack."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I try the cloud reading without paying?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. There is no free cloud credit, trial or taste. The free path is the detection that runs on your own device, and it finishes every run. The cloud reading of your instruction is sold only, on Pro, Studio or the one-time pack."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens if I cancel a yearly plan?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You keep 100 or 300 analyses a month for as long as the year you paid for runs, then the plan stops. Nothing renews unless you buy it again."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do unused credits roll over?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A subscription balance resets at the start of each month, so what you do not use does not add to the next month's 100 or 300. The one-time pack has no reset at all, so its 30 credits sit until you spend them."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which payment methods do you take?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Cards through Stripe, at checkout. One-time packs never renew, and a subscription renews at its own rate until you cancel it."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

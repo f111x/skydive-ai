@@ -1,0 +1,65 @@
+{
+  "title": "Cookie Policy - Skydive AI",
+  "description": "What cookies Skydive AI stores, why the free on-device analysis needs none of them, and how to turn cookies off in your browser.",
+  "h1": "Cookie policy",
+  "heroText": "Skydive AI sets very few cookies. This page says what they are, who sets them, and how to turn them off.",
+  "ctas": [
+    {
+      "label": "Use the free analysis",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-we-store",
+      "title": "What we store",
+      "body": "A cookie is a small file a site keeps on your device. Below are the ones Skydive AI uses, and what each one is for.",
+      "items": [
+        {
+          "title": "Keeping you signed in",
+          "body": "A session cookie holds your sign-in, so a paid account stays open between visits without you signing in again."
+        },
+        {
+          "title": "The payment provider",
+          "body": "During checkout, Stripe sets its own cookies on the page. We do not read them, and they are covered by Stripe's own terms."
+        },
+        {
+          "title": "Nothing for the free tool",
+          "body": "The free tier runs in your browser only, so it needs no cookie, no account and no install."
+        }
+      ]
+    },
+    {
+      "id": "what-we-do-not-do",
+      "title": "What we do not do",
+      "body": "The site does not sell personal data, and it does not use cookies to build an advertising profile of you.",
+      "items": [
+        {
+          "title": "Your data, in one place",
+          "body": "Deletion and access requests go to the [contact page](/contact/), and the wider rules are in the [privacy policy](/privacy/)."
+        }
+      ]
+    },
+    {
+      "id": "controlling-cookies",
+      "title": "Controlling cookies",
+      "body": "Turn cookies off in your browser settings, or clear them after you leave. Only sign-in and checkout need cookies, so blocking them affects nothing else."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Cookie policy",
+    "author": {
+      "@type": "Organization",
+      "name": "Skydive AI"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Skydive AI"
+    },
+    "inLanguage": "en",
+    "description": "What cookies Skydive AI stores, why the free on-device analysis needs none of them, and how to turn cookies off in your browser."
+  }
+}

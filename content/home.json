@@ -1,0 +1,232 @@
+{
+  "title": "Skydive AI: Free Screenshot to Numbered Guidance",
+  "description": "Upload a screenshot and type one line, like \"find the Save button\". Skydive AI numbers the control and says the next click. Free in your browser, no install.",
+  "h1": "Skydive AI: screenshot to numbered guidance",
+  "heroText": "Skydive AI turns one screenshot into numbered guidance: it marks the control your instruction points at, says the next click in plain words, and writes a copyable script for it. Detection runs on your own device, so the file never leaves your computer. It is free, with no sign-in, no card and no count on how often you run it.",
+  "ctas": [
+    {
+      "label": "Mark my screenshot",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See what a paid plan adds",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How the tool works",
+      "body": "Three things go in and three things come back, in the order you read them.",
+      "steps": [
+        {
+          "title": "Screenshot the screen you are stuck on",
+          "body": "Press the capture key, or share an image you already took. The screenshot and one line of words are the only inputs."
+        },
+        {
+          "title": "Type the instruction",
+          "body": "One clause in plain words: \"find the Save button\", or \"where do I set the export format\". The tool reads the line against the picture."
+        },
+        {
+          "title": "Read the numbers, then click",
+          "body": "Numbers sit on the image beside each control, a next-step line sits under the picture, and a basic click script sits beside it for the step it found."
+        }
+      ]
+    },
+    {
+      "id": "example",
+      "title": "One screenshot, one run",
+      "body": "A free run on an editing screen with a toolbar of buttons, start to result.",
+      "items": [
+        {
+          "title": "You give it",
+          "body": "The screenshot of the editing screen, plus the instruction \"find the Save button\"."
+        },
+        {
+          "title": "It marks",
+          "body": "A numbered marker on the Save button, and a second number on the neighbouring control if your line asked for two things."
+        },
+        {
+          "title": "It tells you next",
+          "body": "One plain line under the image: \"click 1, then watch for the format dialog\"."
+        },
+        {
+          "title": "It hands over a script",
+          "body": "A basic click script for that step, written so you can run it yourself on your own machine."
+        }
+      ]
+    },
+    {
+      "id": "why-here",
+      "title": "Why a browser tool here",
+      "body": "Two other routes to screen guidance exist, and both put a subscription or a setup step in front of you first.",
+      "items": [
+        {
+          "title": "The official route is a Pro subscription",
+          "body": "OpenAI ships Skydive inside ChatGPT Pro at $100, $200 or $500 a month, and Pro does not include it in the EEA, the UK or Switzerland ([the price tracker](https://skydivechatgpt.com/price), read 19 Dec 2026). ChatGPT Plus at $20 a month gets a holiday trial only, and that one ended on 2 January 2027."
+        },
+        {
+          "title": "The one same-job rival charges per analysis",
+          "body": "Its desktop product sells one-time credit packs at $0.243 to $0.330 per screen analysis ([its pricing page](https://skydiveai.pro/pricing), read 19 Dec 2026), and the app needs Apple silicon on macOS 26 or later ([its site](https://skydiveai.pro/), read 19 Dec 2026)."
+        },
+        {
+          "title": "There is no setup here",
+          "body": "No installer to run, no API key to paste and no region check before the first result. Open a browser, take the screenshot, type the line."
+        }
+      ]
+    },
+    {
+      "id": "limitations",
+      "title": "What the free detection cannot do",
+      "body": "The model on your device finds objects, not meaning. It marks a labelled button or a filled field, and it does not reliably read a written instruction about a control or write a semantic step for a busy screen.",
+      "items": [
+        {
+          "title": "When the numbers feel off",
+          "body": "Tell us the instruction you typed and the result you expected on the [contact page](/contact/). A screenshot is welcome but not required."
+        },
+        {
+          "title": "The paid plans fix exactly this",
+          "body": "Pro and Studio run a stronger cloud model that reads your instruction, numbers the right control on a complex screen and writes a tailored copyable script in AppleScript, PowerShell or Bash. Sizes and prices are on [pricing](/pricing/)."
+        },
+        {
+          "title": "Where your file goes",
+          "body": "A free result is made on your device. A paid cloud analysis sends the screenshot to the site's server for that one request, and the size limit is 20 MB free and 50 MB on a paid plan. The [privacy policy](/privacy/) sets out how it is kept."
+        },
+        {
+          "title": "It will not click for you",
+          "body": "Skydive AI numbers and explains. The click stays yours, and the script is something you choose to run."
+        }
+      ]
+    },
+    {
+      "id": "try-it",
+      "title": "Your turn",
+      "body": "The tool above is still there. Take the screenshot you are stuck on and press \"Mark my screenshot\"."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does it work on a phone or tablet?",
+      "answer": "Taking and marking the screenshot works in a modern mobile or tablet browser, because the detection runs in the browser. The script it writes needs a machine to run on, so paste the one you get into a terminal on your computer."
+    },
+    {
+      "question": "Do I need a connection after the first run?",
+      "answer": "The first run on a device loads a small detection model, so you need a connection then. From then on the free path needs nothing but the browser you already have."
+    },
+    {
+      "question": "How accurate are the numbers on a busy screen?",
+      "answer": "It depends on what the control looks like. A labelled button or a filled input marks cleanly. A row of identical icons, or a control with no text at all, is where you will want to zoom the screenshot in before sharing it, or use the cloud reading on a paid plan."
+    },
+    {
+      "question": "What counts as a screenshot?",
+      "answer": "Any picture of your screen: a capture from the operating system, a file you share, or a shot you already took. The tool reads pixels, so a tight, blurry crop of a small button is harder to mark than a full window."
+    },
+    {
+      "question": "Does Skydive AI keep my screenshot?",
+      "answer": "A free run keeps nothing on any server, so there is nothing to delete from a free path. A paid cloud analysis is used for that one request and not kept after it."
+    },
+    {
+      "question": "What is a credit?",
+      "answer": "One screen analysis read by the cloud model. The free path uses none of them, and the paid plans carry either a monthly allowance or a one-time pack. The sizes and the prices are on the pricing page."
+    },
+    {
+      "question": "Can I use two screenshots at once?",
+      "answer": "One screenshot per run. If two screens are involved, run each one separately and read the two sets of numbers side by side."
+    },
+    {
+      "question": "Which browsers work?",
+      "answer": "A recent desktop browser: Chrome, Edge, Safari or Firefox on macOS or Windows. Free runs work in whichever of those you already keep open."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://site.example/#software-application",
+        "name": "Skydive AI",
+        "url": "https://site.example/",
+        "applicationCategory": "UtilityApplication",
+        "operatingSystem": "Any modern desktop browser",
+        "description": "Free browser tool that turns a screenshot and a one-line instruction into numbered markers on the image, a next-step line and a copyable script.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "url": "https://site.example/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does it work on a phone or tablet?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Taking and marking the screenshot works in a modern mobile or tablet browser, because the detection runs in the browser. The script it writes needs a machine to run on, so paste the one you get into a terminal on your computer."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need a connection after the first run?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The first run on a device loads a small detection model, so you need a connection then. From then on the free path needs nothing but the browser you already have."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How accurate are the numbers on a busy screen?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It depends on what the control looks like. A labelled button or a filled input marks cleanly. A row of identical icons, or a control with no text at all, is where you will want to zoom the screenshot in before sharing it, or use the cloud reading on a paid plan."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What counts as a screenshot?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Any picture of your screen: a capture from the operating system, a file you share, or a shot you already took. The tool reads pixels, so a tight, blurry crop of a small button is harder to mark than a full window."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Skydive AI keep my screenshot?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A free run keeps nothing on any server, so there is nothing to delete from a free path. A paid cloud analysis is used for that one request and not kept after it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is a credit?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "One screen analysis read by the cloud model. The free path uses none of them, and the paid plans carry either a monthly allowance or a one-time pack. The sizes and the prices are on the pricing page."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use two screenshots at once?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "One screenshot per run. If two screens are involved, run each one separately and read the two sets of numbers side by side."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which browsers work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A recent desktop browser: Chrome, Edge, Safari or Firefox on macOS or Windows. Free runs work in whichever of those you already keep open."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

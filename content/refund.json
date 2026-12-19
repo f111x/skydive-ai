@@ -1,0 +1,64 @@
+{
+  "title": "Refund Policy - Skydive AI",
+  "description": "What Skydive AI refunds and what it does not, for the one-time credit pack, the Pro and Studio plans, and a cloud analysis that failed.",
+  "h1": "Refund policy",
+  "heroText": "Money for something Skydive AI did not deliver comes back. Everything else depends on what you bought, because a one-time credit pack and a monthly plan are refunded differently.",
+  "ctas": [
+    {
+      "label": "Use the free analysis",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-gets-refunded",
+      "title": "What gets refunded",
+      "body": "The free tier costs nothing, so there is nothing to refund there. The rules below apply to the credit pack and the two paid plans.",
+      "items": [
+        {
+          "title": "The one-time credit pack",
+          "body": "Its credits never expire, so most packs never need a refund. If a charge went through but the credits never reached your account, we refund that payment."
+        },
+        {
+          "title": "Pro and Studio plans",
+          "body": "Cancel anytime, and your remaining credits stay active until the end of the period you paid for."
+        },
+        {
+          "title": "A cloud analysis that failed",
+          "body": "If an analysis clearly did not run, its credit returns to your balance. It comes back as a credit, not money, because a request still in progress may complete."
+        }
+      ]
+    },
+    {
+      "id": "what-we-do-not-refund",
+      "title": "What we do not refund",
+      "body": "Credits you have already used, and part of a billing period you cancelled into. A credit is spent once an analysis runs, so it is gone; the remaining time in a plan is not refundable in cash."
+    },
+    {
+      "id": "how-to-ask",
+      "title": "How to ask",
+      "body": "Write to the [contact page](/contact/) with the email on your account, the date of the charge and what went wrong. Approved refunds return to the card you paid with, and processing time is the bank's."
+    },
+    {
+      "id": "before-you-dispute",
+      "title": "Before you dispute a charge",
+      "body": "Contact us before you take a charge back to your bank; a billing error is fixed faster that way. If you file a dispute anyway, we may hold your remaining credits while it is open."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Refund policy",
+    "author": {
+      "@type": "Organization",
+      "name": "Skydive AI"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Skydive AI"
+    },
+    "inLanguage": "en",
+    "description": "What Skydive AI refunds and what it does not, for the one-time credit pack, the Pro and Studio plans, and a cloud analysis that failed."
+  }
+}

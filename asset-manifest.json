@@ -1,0 +1,18 @@
+{
+  "available": [
+    "/images/entities/pricing-pay.svg",
+    "/images/entities/pricing-cloud-analyses.svg",
+    "/images/entities/pricing-reader.svg",
+    "/images/entities/pricing-next-step.svg",
+    "/images/entities/pricing-script.svg",
+    "/images/entities/pricing-credit-expiry.svg",
+    "/images/entities/pricing-size.svg",
+    "/images/entities/pricing-sign-in.svg",
+    "/images/entities/pricing-per-credit.svg",
+    "/images/entities/pricing-stopping.svg",
+    "/images/entities/privacy-screenshot.svg",
+    "/images/entities/privacy-account.svg",
+    "/images/entities/privacy-contact.svg"
+  ],
+  "missing": []
+}

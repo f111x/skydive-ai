@@ -1,0 +1,16 @@
+{
+  "name": "Skydive AI",
+  "short_name": "Skydive AI",
+  "description": "Upload or share a screenshot, type what you want (find the Save button), and get numbered markers plus a copyable script - free, in your browser, no install.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f4f5f7",
+  "theme_color": "#f4f5f7",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}
