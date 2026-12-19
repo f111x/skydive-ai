@@ -44,8 +44,10 @@ NEXT_PUBLIC_SITE_URL = "https://prj-9cea3e8d-49f-skydive-ai.shipsite-preview.dev
 SHIPSITE_ENVIRONMENT = "preview"
 SHIPSITE_PROJECT_ID = "prj_9cea3e8d-49f"
 
-[env.preview.d1_databases]
-DB = "1d419a4a-dcc9-4b04-a7fa-e2d514c37835"
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "skydive-ai-preview"
+database_id = "1d419a4a-dcc9-4b04-a7fa-e2d514c37835"
 
 [env.production]
 name = "skydive-ai"
@@ -68,5 +70,7 @@ NEXT_PUBLIC_SITE_URL = "https://prj-9cea3e8d-49f-skydive-ai.shipsite-preview.dev
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_9cea3e8d-49f"
 
-[env.production.d1_databases]
-DB = "f0f881ac-7cb8-4478-8103-3a093c41820c"
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "skydive-ai"
+database_id = "f0f881ac-7cb8-4478-8103-3a093c41820c"
