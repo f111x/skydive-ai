@@ -24,6 +24,23 @@ function clientIp(request) {
   );
 }
 
+// 16 lowercase hex characters for an event id ("evt_" for a browser report,
+// "evs_" for the Worker's own). Available on the edge.
+function randomHex(chars = 16) {
+  const bytes = new Uint8Array(Math.ceil(chars / 2));
+  crypto.getRandomValues(bytes);
+  return Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("").slice(0, chars);
+}
+
+// Names only the Worker's own code may write, straight into shipsite_events
+// with an "evs_" id. A browser can send anything, so the event route refuses
+// these with a 400 and stores nothing: a payment the page reported is no
+// payment. Shipsite counts them only from "evs_" rows.
+const SERVER_ONLY_EVENTS = new Set([
+  "checkout_started", "checkout_completed", "purchase", "refund",
+  "paid_task", "checkout_expired", "payment_failed",
+]);
+
 function signInReady(env) {
   return Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET);
 }
@@ -63,6 +80,9 @@ function ensureSchema(db) {
         ),
         db.prepare(
           "CREATE TABLE IF NOT EXISTS usage_counts (visitor_key TEXT NOT NULL, route TEXT NOT NULL, date TEXT NOT NULL, count INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (visitor_key, route, date))"
+        ),
+        db.prepare(
+          "CREATE TABLE IF NOT EXISTS shipsite_events (id TEXT PRIMARY KEY, name TEXT NOT NULL, path TEXT NOT NULL, props TEXT NOT NULL DEFAULT '{}', occurred_at TEXT NOT NULL, sid TEXT NOT NULL DEFAULT '')"
         ),
       ])
       .then(() => true)
@@ -301,6 +321,50 @@ export async function apiFetch(request, env) {
         await bumpRate(env.DB, ip, "_site/contact", 10 * 60_000);
       } catch (error) {
         console.warn(`contact-store-unavailable: ${error?.message ?? error}`);
+      }
+    }
+    return json({ ok: true });
+  }
+
+  // POST /api/_site/events — the measurement kit's own record (task_start,
+  // task_complete, export, cta_click, page_view), public, D1-stored. A browser
+  // can send any name, so the server-only ones are refused with 400 and stored
+  // nowhere; the Worker's own code writes them with an "evs_" id. Never 404.
+  if (path === "/api/_site/events" && method !== "POST") {
+    // A known API route with the wrong method is a 405 here, never a fall
+    // through to the asset layer that would read as a missing page.
+    return errorJson("method_not_allowed", 405, { method: method });
+  }
+
+  if (method === "POST" && path === "/api/_site/events") {
+    let body = null;
+    try { body = await request.json(); } catch { /* malformed */ }
+    const name = typeof body?.name === "string" ? body.name : "";
+    const page = typeof body?.path === "string" ? body.path : "";
+    const sid = typeof body?.sid === "string" ? body.sid : "";
+    if (SERVER_ONLY_EVENTS.has(name)) return errorJson("server_only_event", 400);
+    if (!/^[a-z][a-z0-9_]{1,39}$/.test(name)) return errorJson("invalid_request", 400);
+    let props = "{}";
+    if (body?.props !== undefined && body?.props !== null) {
+      if (typeof body.props !== "object" || Array.isArray(body.props)) return errorJson("invalid_request", 400);
+      props = JSON.stringify(body.props);
+    }
+    if (env.DB) {
+      try {
+        await ensureSchema(env.DB);
+        // Per-visitor bucket: QA's visit header when present, else the client IP.
+        const visitorKey = request.headers.get("x-shipsite-qa-visit") || ip;
+        if ((await rateCount(env.DB, visitorKey, "_site/events", 60_000)) >= 120) {
+          return errorJson("rate_limited", 429);
+        }
+        await env.DB.prepare(
+          "INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?,?,?,?,?,?)"
+        ).bind(`evt_${randomHex(16)}`, name, page.startsWith("/") ? page : "/", props, new Date().toISOString(), sid).run();
+        await bumpRate(env.DB, visitorKey, "_site/events", 60_000);
+      } catch (error) {
+        // A not-yet-migrated or broken D1 must never 500 the event route; the
+        // event is dropped and the page still sees 2xx.
+        console.warn(`events-store-unavailable: ${error?.message ?? error}`);
       }
     }
     return json({ ok: true });
