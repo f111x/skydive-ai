@@ -201,6 +201,17 @@ export type SiteConfig = {
   contactEmail?: string | null;
   /** Search Console HTML-meta content. The home page emits it; absent when the site has none. */
   googleSiteVerification?: string | null;
+  /** The owner's analytics tags (lib/site-config.json, key `analyticsTags`),
+   *  written by the platform. Each configured tag is loaded by
+   *  components/AnalyticsTags.tsx on a production build only; absent or empty
+   *  means the page reports nothing to the owner's accounts. */
+  analyticsTags?: {
+    ga4?: string | null;
+    clarity?: string | null;
+    cloudflare?: string | null;
+    gtm?: string | null;
+    plausible?: { src?: string | null; domain?: string | null } | null;
+  } | null;
 };
 
 export const siteConfig = rawSiteConfig as unknown as SiteConfig;
