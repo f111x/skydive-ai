@@ -26,7 +26,7 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
       const res = await fetch("/api/_site/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: data.get("email"), message: data.get("message") }),
+        body: JSON.stringify({ name: data.get("name"), email: data.get("email"), message: data.get("message") }),
       });
       if (res.ok) {
         setStatus(t.contactSent);
@@ -54,6 +54,16 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
                 <h2 className="ss-h2" id="contact-form-title">Send it now</h2>
               </div>
               <form className="contact-form" data-shipsite-contact onSubmit={onSubmit}>
+                <label className="field">
+                  <span className="field-label">{t.contactNameLabel}</span>
+                  <input
+                    type="text"
+                    name="name"
+                    required
+                    autoComplete="name"
+                    placeholder={t.contactNamePlaceholder}
+                  />
+                </label>
                 <label className="field">
                   <span className="field-label">{t.contactEmailLabel}</span>
                   <input

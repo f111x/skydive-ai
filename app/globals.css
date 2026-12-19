@@ -334,6 +334,21 @@ code, pre, .mono {
   }
 }
 
+/* ---------- header ---------- */
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: var(--s5);
+  row-gap: var(--s3);
+}
+
+.brand-name {
+  margin-right: var(--s2);
+}
+
 /* ---------- buttons ---------- */
 
 .ss-primary,
@@ -369,6 +384,21 @@ code, pre, .mono {
 .ss-primary[aria-disabled="true"] {
   opacity: 0.55;
   cursor: not-allowed;
+}
+
+/* Not ready: the primary waits beside the available step as a quiet
+   button, not an accent banner across the tool. When a file is chosen the
+   accent and full strength return. */
+.ss-action .ss-primary[aria-disabled="true"] {
+  width: max-content;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 0 var(--s4);
+  background: var(--surface);
+  border-color: var(--line);
+  color: var(--ink3);
+  font-size: var(--step--1);
+  opacity: 1;
 }
 
 .ss-secondary,

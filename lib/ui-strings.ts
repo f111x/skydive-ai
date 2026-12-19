@@ -59,6 +59,8 @@ const primary = {
   toolPrivacyNote: "Your screenshot never leaves this device — the analysis runs entirely in your browser.",
 
   // Contact form
+  contactNameLabel: "Your name",
+  contactNamePlaceholder: "How to address you",
   contactEmailLabel: "Your email",
   contactEmailPlaceholder: "you@example.com",
   contactMessageLabel: "Your message",

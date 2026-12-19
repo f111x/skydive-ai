@@ -1,5 +1,5 @@
 {
-  "title": "Skydive AI Pricing: Free Browser Plan, Pro & Studio",
+  "title": "Skydive AI Price: Free Browser Plan, Pro & Studio",
   "description": "Skydive AI pricing: free browser guidance, Pro at $18 a month for 100 cloud analyses, Studio at $45 for 300, or 30 credits for $8 once. Yearly saves 17%.",
   "h1": "Skydive AI pricing",
   "heroText": "Plans for people who get lost in a new interface. Free use runs on your own device with no sign-in; the paid plans add the cloud reading of your instruction and a monthly allowance, and the one-time pack is for the people who will never subscribe. The [free path](/) is a real tool, not a preview.",
@@ -30,7 +30,7 @@
         },
         {
           "title": "30 credits",
-          "body": "$8 once, no subscription and no renewal. 30 credits at $0.267 a credit, and they never expire — pay once and use them whenever the screen gets confusing."
+          "body": "30 credits at 26.7 cents a credit, and they never expire — pay once and use them whenever the screen gets confusing."
         }
       ]
     },
@@ -39,7 +39,7 @@
       "title": "What changes between the plans",
       "body": "Every row that differs, so the choice is arithmetic instead of marketing.",
       "table": {
-        "caption": "Skydive AI plans compared, checked 19 Dec 2026",
+        "caption": "Skydive AI plans compared",
         "columns": [
           "Free",
           "Pro",
@@ -147,8 +147,7 @@
             "status": "working",
             "recordKey": "pricing-stopping"
           }
-        ],
-        "lastCheckedAt": "2026-12-19"
+        ]
       }
     },
     {
@@ -187,7 +186,7 @@
         "@type": "WebPage",
         "@id": "https://site.example/pricing/",
         "url": "https://site.example/pricing/",
-        "name": "Skydive AI Pricing: Free Browser Plan, Pro & Studio",
+        "name": "Skydive AI Price: Free Browser Plan, Pro & Studio",
         "description": "Free browser screenshot guidance, Pro and Studio monthly subscriptions, and a one-time credit pack."
       },
       {

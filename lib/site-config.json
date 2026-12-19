@@ -47,7 +47,7 @@
     {
       "path": "/pricing/",
       "contentKey": "pricing",
-      "title": "Skydive AI Pricing: Free Browser Plan, Pro & Studio",
+      "title": "Skydive AI Price: Free Browser Plan, Pro & Studio",
       "description": "Skydive AI pricing: free browser guidance, Pro at $18 a month for 100 cloud analyses, Studio at $45 for 300, or 30 credits for $8 once. Yearly saves 17%.",
       "index": true,
       "canonical": "/pricing/",
@@ -1309,5 +1309,8 @@
       "google_sign_in",
       "payment_platform"
     ]
+  },
+  "analyticsTags": {
+    "ga4": "G-P74VSZM6MW"
   }
 }
