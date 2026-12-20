@@ -26,6 +26,7 @@ const primary = {
   // Tool: inputs
   toolScreenshotLabel: "Screenshot of your screen",
   toolScreenshotHint: "PNG or JPEG, a full window or page",
+  toolFileLimitHint: "Up to 20 MB per screenshot",
   toolChooseFile: "Choose a screenshot",
   toolFileChosen: "{name} is ready",
   toolInstructionLabel: "What to find",

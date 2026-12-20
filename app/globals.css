@@ -663,6 +663,25 @@ input[type="range"]::-moz-range-thumb {
   color: var(--ink2);
 }
 
+/* No file chosen yet: the picker is the available step, so it carries the
+   tool's one accent fill and full button size; once a file is chosen it
+   returns to the quiet secondary and the emphasis moves to the Mark button. */
+.ss-drop.skydive-pick .ss-file {
+  min-height: 52px;
+  padding: 0 var(--s5);
+  background: var(--accent);
+  border-color: var(--accent-ink);
+  color: var(--ink-on-accent);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--step-1);
+}
+
+.ss-drop.skydive-pick .ss-file:hover {
+  background: var(--accent-ink);
+  border-color: var(--accent-ink);
+}
+
 /* ---------- sections ---------- */
 
 .ss-section {

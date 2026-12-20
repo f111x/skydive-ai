@@ -147,7 +147,7 @@ export default function SkydiveGuidanceTool({ t }: { t: UiStrings }) {
   const primaryLabel = phase === "working" ? t.toolWorking : ready ? t.toolPrimaryReady : t.toolPrimaryMissing;
   const primaryHint = phase === "working"
     ? stage === "model" ? t.toolStageModel : t.toolStageDetect
-    : !hasFile ? t.toolScreenshotHint
+    : !hasFile ? t.toolFileLimitHint
     : !hasInstruction ? t.toolInstructionHint
     : null;
 
@@ -197,6 +197,7 @@ export default function SkydiveGuidanceTool({ t }: { t: UiStrings }) {
     <div className="skydive-inputs">
       <Dropzone
         over={dragging}
+        className={hasFile ? undefined : "skydive-pick"}
         choose={t.toolChooseFile}
         file={
           <input
