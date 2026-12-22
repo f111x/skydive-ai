@@ -153,11 +153,102 @@ async function runAnalyze(imageData, instruction, env) {
   };
 }
 
+// ---- POST /api/_site/events — the site's own event collector ---------------
+// lib/shipsite-events.ts sends exactly one event per request, as a JSON body of
+// {name, path, props, sid}. Aggregate mode posts sid as "". Accepted even then.
+//
+// The table lives in the Worker's own D1 (env.DB — the site's database, which
+// holds every other table): never BILLING_DB, never a preview database or
+// another site's database.
+const EVENT_NAME = /^[a-z][a-z0-9_]{1,47}$/;
+const EVENT_SID = /^[0-9a-f]{16}$/;
+
+function hexId(bytes) {
+  return Array.from(bytes).map((byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
+// "evt_" + 16 hex. crypto.randomUUID() is the entropy source, so ids stay
+// unpredictable without a separate pool.
+function eventId() {
+  if (typeof crypto.randomUUID === "function") return `evt_${crypto.randomUUID().replace(/-/g, "").slice(0, 16)}`;
+  const bytes = new Uint8Array(8);
+  crypto.getRandomValues(bytes);
+  return `evt_${hexId(bytes)}`;
+}
+
+function eventProps(value) {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return {};
+  const out = {};
+  let count = 0;
+  for (const [key, raw] of Object.entries(value)) {
+    if (count >= 40 || !/^[A-Za-z0-9_.:-]{1,64}$/.test(key)) continue;
+    if (raw === null || raw === undefined || typeof raw === "boolean") {
+      out[key] = typeof raw === "boolean" ? raw : "";
+    } else if (typeof raw === "number" && Number.isFinite(raw)) {
+      out[key] = raw;
+    } else if (typeof raw === "string") {
+      out[key] = raw.length > 500 ? raw.slice(0, 500) : raw;
+    } else {
+      try { out[key] = JSON.stringify(raw).slice(0, 500); } catch { out[key] = ""; }
+    }
+    count += 1;
+  }
+  return out;
+}
+
+function eventBody(body) {
+  if (!body || typeof body !== "object" || Array.isArray(body)) return null;
+  const name = typeof body.name === "string" ? body.name.trim() : "";
+  if (!EVENT_NAME.test(name)) return null;
+  const rawPath = typeof body.path === "string" ? body.path.trim() : "";
+  const path = rawPath.startsWith("/") ? rawPath.slice(0, 2048) : "/";
+  const sid = typeof body.sid === "string" && EVENT_SID.test(body.sid) ? body.sid : "";
+  return { id: eventId(), name, path, props: eventProps(body.props), occurred_at: new Date().toISOString(), sid };
+}
+
+// Store one validated event. Returns true when it is in the database. A caller
+// that passes a full event array stores it as one row each (a beacon that is not
+// the kit's one-event-per-request shape).
+async function storeEvents(db, items) {
+  if (!db) return false;
+  if (!Array.isArray(items)) items = [items];
+  const rows = items.filter((item) => item && item.id && item.name && item.occurred_at);
+  if (!rows.length) return false;
+  await db.batch(rows.map((row) =>
+    db.prepare(
+      "INSERT OR IGNORE INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?,?,?,?,?,?)"
+    ).bind(row.id, row.name, row.path, JSON.stringify(row.props), row.occurred_at, row.sid)
+  ));
+  return true;
+}
+
 export async function apiFetch(request, env) {
   const url = new URL(request.url);
   const path = url.pathname.replace(/\/+$/, "") || "/";
   const method = request.method;
   const ip = clientIp(request);
+
+  // POST /api/_site/events — the site's own event collector (lib/shipsite-events.ts).
+  // Answered before static assets, exactly as the transport's other /api routes.
+  if (path === "/api/_site/events") {
+    if (method === "POST") {
+      const MAX_BODY = 16 * 1024;
+      const lengthHeader = request.headers.get("content-length");
+      if (lengthHeader !== null && Number(lengthHeader) > MAX_BODY) {
+        return errorJson("too_large", 413);
+      }
+      try {
+        const raw = await request.json();
+        const items = Array.isArray(raw) ? raw.map(eventBody).filter(Boolean) : [eventBody(raw)].filter(Boolean);
+        if (!items.length) return errorJson("invalid_event", 400);
+        const stored = await storeEvents(env.DB, items);
+        return json({ ok: stored, queued: stored ? items.length : 0 });
+      } catch {
+        return errorJson("invalid_event", 400);
+      }
+    }
+    return errorJson("not_found", 404);
+  }
 
   // GET /api/auth/config — public, idempotent. Never 503.
   if (method === "GET" && path === "/api/auth/config") {
