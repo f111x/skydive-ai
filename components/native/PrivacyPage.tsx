@@ -8,7 +8,7 @@ export default function PrivacyPage({ content }: NativeRouteProps) {
   return (
     <>
       <SiteHeader />
-      <main id="content">
+      <main id="main">
         <DocLayout content={content} />
       </main>
       <SiteFooter />

@@ -6,7 +6,7 @@ export default function CookiesPage({ content }: NativeRouteProps) {
   return (
     <>
       <SiteHeader />
-      <main id="content">
+      <main id="main">
         <DocLayout content={content} />
       </main>
       <SiteFooter />

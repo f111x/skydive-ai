@@ -74,6 +74,10 @@ export function SiteHeader({
 
   return (
     <header className="site-header" data-shipsite-header>
+      {/* The first thing a keyboard visitor can reach, before the brand link. */}
+      <a href="#main" className="skip-link">
+        {ui.skipToContent}
+      </a>
       <div className="header-inner">
         <a href="/" className="brand" aria-label={config.brandName}>
           {config.brandLogo ? (
