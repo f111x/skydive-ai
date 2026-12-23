@@ -49,7 +49,7 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
         <PageShell>
           <div className="contact-layout">
             <RenderSections sections={sections.filter((s) => s.id !== "send-it")} />
-      {/* The frozen "send-it" section renders here as the form. */
+      {/* The frozen "send-it" section renders here as the form. */}
       <section id="send-it" className="ss-section" aria-labelledby="contact-form-title">
               <div className="ss-body">
                 <h2 className="ss-h2" id="contact-form-title">Send it now</h2>
