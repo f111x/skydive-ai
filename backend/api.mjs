@@ -64,6 +64,12 @@ function ensureSchema(db) {
         db.prepare(
           "CREATE TABLE IF NOT EXISTS usage_counts (visitor_key TEXT NOT NULL, route TEXT NOT NULL, date TEXT NOT NULL, count INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (visitor_key, route, date))"
         ),
+        db.prepare(
+          "CREATE TABLE IF NOT EXISTS shipsite_events (id TEXT PRIMARY KEY, name TEXT NOT NULL, path TEXT, props TEXT, occurred_at TEXT NOT NULL, sid TEXT)"
+        ),
+        db.prepare(
+          "CREATE INDEX IF NOT EXISTS idx_shipsite_events_occurred_at ON shipsite_events(occurred_at)"
+        ),
       ])
       .then(() => true)
       .catch((error) => {
@@ -151,6 +157,38 @@ async function runAnalyze(imageData, instruction, env) {
     next_step: typeof parsed.next_step === "string" ? parsed.next_step : "",
     script: typeof parsed.script === "string" ? parsed.script : "",
   };
+}
+
+// owner-accounts.md "Events": a page-level event's name is the one thing the
+// measurement route trusts. The id is "evt_" + 16 lowercase hex; the server-only
+// names below reach shipsite_events only from the Worker's own payment and
+// fulfilment code (an "evs_" + 16 hex id), so the route refuses them and stores
+// nothing.
+const EVENT_NAME = /^[a-z][a-z0-9_]{1,39}$/;
+const SERVER_EVENT_NAMES = new Set([
+  "purchase",
+  "refund",
+  "paid_task",
+  "checkout_started",
+  "checkout_completed",
+  "checkout_expired",
+  "payment_failed",
+]);
+
+function eventId() {
+  const bytes = crypto.getRandomValues(new Uint8Array(8));
+  let hex = "";
+  for (const byte of bytes) hex += byte.toString(16).padStart(2, "0");
+  return `evt_${hex}`;
+}
+
+// The contract's props column holds a JSON object of a few short values. A value
+// that is not an object, or whose serialized form runs past the column's cap, is
+// dropped rather than truncated, so the stored text is always valid JSON.
+function propsText(props) {
+  if (!props || typeof props !== "object" || Array.isArray(props)) return "{}";
+  const text = JSON.stringify(props);
+  return typeof text === "string" && text.length <= 2000 ? text : "{}";
 }
 
 export async function apiFetch(request, env) {
@@ -301,6 +339,69 @@ export async function apiFetch(request, env) {
         await bumpRate(env.DB, ip, "_site/contact", 10 * 60_000);
       } catch (error) {
         console.warn(`contact-store-unavailable: ${error?.message ?? error}`);
+      }
+    }
+    return json({ ok: true });
+  }
+
+  // POST /api/_site/events — the platform's measurement record
+  // (owner-accounts.md "Events"). Answered here, before the asset layer, so a
+  // POST never reaches a static asset and dies with the 405 it once did.
+  //
+  // Fire-and-forget by design: a report is the last thing that may fail a page,
+  // so a row that will not store is dropped with a console note and the route
+  // still answers 200. A body the route refuses answers 400; nothing here
+  // answers 404.
+  if (method === "POST" && path === "/api/_site/events") {
+    let body = null;
+    try {
+      body = await request.json();
+    } catch {
+      body = null;
+    }
+    if (body && typeof body !== "object") return errorJson("invalid_request", 400);
+    const events = Array.isArray(body?.events) ? body.events : [body];
+    const rows = [];
+    for (const event of events) {
+      const name = event && typeof event.name === "string" ? event.name : "";
+      if (!EVENT_NAME.test(name)) return errorJson("invalid_event", 400);
+      if (SERVER_EVENT_NAMES.has(name)) return errorJson("invalid_event", 400);
+      // sid is the visit's id exactly as the page sent it: 16 hex, empty
+      // outside the session mode where the page has one.
+      const sid = typeof event.sid === "string" && /^[0-9a-f]{16}$/i.test(event.sid) ? event.sid : "";
+      // path is the page that reported, not this route.
+      const pagePath =
+        typeof event.path === "string" && event.path.startsWith("/") ? event.path.slice(0, 2048) : "";
+      rows.push({
+        id: eventId(),
+        name,
+        path: pagePath,
+        props: propsText(event.props),
+        occurred_at: new Date().toISOString(),
+        sid,
+      });
+    }
+    if (env.DB) {
+      // The platform's acceptance probe identifies itself in the
+      // x-shipsite-qa-visit header; a page's own report keys off the visit id.
+      const visitor = rows.find((row) => row.sid)?.sid || request.headers.get("x-shipsite-qa-visit") || ip;
+      const windowMs = 60_000;
+      if ((await rateCount(env.DB, visitor, "_site/events", windowMs)) >= 120) {
+        return errorJson("rate_limited", 429);
+      }
+      await ensureSchema(env.DB);
+      try {
+        await env.DB.batch(
+          rows.map(
+            (row) =>
+              env.DB.prepare(
+                "INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?,?,?,?,?,?)"
+              ).bind(row.id, row.name, row.path, row.props, row.occurred_at, row.sid)
+          )
+        );
+        await bumpRate(env.DB, visitor, "_site/events", windowMs);
+      } catch (error) {
+        console.warn(`site-events-unavailable: ${error?.message ?? error}`);
       }
     }
     return json({ ok: true });
