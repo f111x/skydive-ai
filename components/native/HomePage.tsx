@@ -20,7 +20,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
   return (
     <>
       <SiteHeader />
-      <main id="content">
+      <main id="main">
         <HeroTool title={content.h1} id="tool" intro={content.heroText}>
           <SkydiveGuidanceTool t={uiStringsFor(config.language)} />
         </HeroTool>

@@ -1311,7 +1311,11 @@
     ]
   },
   "analyticsTags": {
-    "ga4": "G-P74VSZM6MW"
+    "ga4": "G-P74VSZM6MW",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "skydive-ai.online"
+    }
   },
   "googleSiteVerification": "brRTGPjBxxXpeDt4lxxE6BqdsUBO9fnlfIgj15bYUGk"
 }

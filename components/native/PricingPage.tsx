@@ -17,7 +17,7 @@ export default function PricingPage({ content }: NativeRouteProps) {
   return (
     <>
       <SiteHeader />
-      <main id="content">
+      <main id="main">
         <PageHero content={content} />
         <PageShell>
           <RenderSections
