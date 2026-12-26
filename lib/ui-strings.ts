@@ -55,7 +55,7 @@ const primary = {
   toolNoMatchClick: "The best-guess marker would still name a click.",
   toolModelError: "The on-device model could not load. Check your connection and try again.",
   toolNoFileError: "Choose a screenshot first.",
-  toolNoInstructionError: "Type what to find first.",
+  toolNoInstructionError: "Write one short instruction — name the control you need, like “find the Save button”.",
   toolModelSizeNote: "The first run downloads a ~155 MB model to your browser; later runs use the cached copy.",
   toolPrivacyNote: "Your screenshot never leaves this device — the analysis runs entirely in your browser.",
 

@@ -1,65 +1,44 @@
 {
-  "title": "Cookie Policy - Skydive AI",
-  "description": "What cookies Skydive AI stores, why the free on-device analysis needs none of them, and how to turn cookies off in your browser.",
-  "h1": "Cookie policy",
-  "heroText": "Skydive AI sets very few cookies. This page says what they are, who sets them, and how to turn them off.",
-  "ctas": [
-    {
-      "label": "Use the free analysis",
-      "href": "/",
-      "primary": true
-    }
-  ],
+  "title": "Cookie Policy — Skydive AI",
+  "description": "Skydive AI sets no advertising or tracking cookies, only the ones sign-in and checkout need. What they are, and how to clear them.",
+  "h1": "Cookie Policy",
+  "heroText": "This policy covers the cookies the site sets and the consent position that follows from them.",
+  "ctas": [],
   "sections": [
     {
-      "id": "what-we-store",
-      "title": "What we store",
-      "body": "A cookie is a small file a site keeps on your device. Below are the ones Skydive AI uses, and what each one is for.",
+      "id": "what-we-set",
+      "title": "What the site sets",
+      "body": "There are two kinds of storage in play, and only one of them is a cookie.",
       "items": [
         {
-          "title": "Keeping you signed in",
-          "body": "A session cookie holds your sign-in, so a paid account stays open between visits without you signing in again."
+          "title": "Sign-in and checkout",
+          "body": "Only the cookies the sign-in and hosted checkout need, so a plan you buy stays yours and a purchase can be completed."
         },
         {
-          "title": "The payment provider",
-          "body": "During checkout, Stripe sets its own cookies on the page. We do not read them, and they are covered by Stripe's own terms."
+          "title": "Nothing else",
+          "body": "No advertising cookies, no tracking cookies and no third-party analytics. This site sets no non-essential cookie at all."
         },
         {
-          "title": "Nothing for the free tool",
-          "body": "The free tier runs in your browser only, so it needs no cookie, no account and no install."
+          "title": "A free read in the tab",
+          "body": "Your screenshot is read in your own browser and is not stored on a server while you use the free tool. What the site keeps about you in general is in the [privacy policy](/privacy/)."
         }
       ]
     },
     {
-      "id": "what-we-do-not-do",
-      "title": "What we do not do",
-      "body": "The site does not sell personal data, and it does not use cookies to build an advertising profile of you.",
-      "items": [
-        {
-          "title": "Your data, in one place",
-          "body": "Deletion and access requests go to the [contact page](/contact/), and the wider rules are in the [privacy policy](/privacy/)."
-        }
-      ]
+      "id": "consent",
+      "title": "Consent",
+      "body": "No consent banner, because there is nothing to ask about. The cookies that are set are the ones sign-in and checkout require, which the law treats as necessary, and no cookie here decides what advertising you see."
     },
     {
-      "id": "controlling-cookies",
-      "title": "Controlling cookies",
-      "body": "Turn cookies off in your browser settings, or clear them after you leave. Only sign-in and checkout need cookies, so blocking them affects nothing else."
+      "id": "withdrawal",
+      "title": "Withdrawing",
+      "body": "You can clear this site's cookies in your browser's settings at any time. Doing so signs you out and does not change what the tool can do for a free read."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Cookie policy",
-    "author": {
-      "@type": "Organization",
-      "name": "Skydive AI"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "Skydive AI"
-    },
-    "inLanguage": "en",
-    "description": "What cookies Skydive AI stores, why the free on-device analysis needs none of them, and how to turn cookies off in your browser."
+    "@type": "WebPage",
+    "name": "Cookie Policy — Skydive AI",
+    "url": "https://skydive-ai.online/cookies/"
   }
 }

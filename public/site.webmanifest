@@ -1,11 +1,11 @@
 {
   "name": "Skydive AI",
   "short_name": "Skydive AI",
-  "description": "Upload or share a screenshot, type what you want (find the Save button), and get numbered markers plus a copyable script - free, in your browser, no install.",
+  "description": "See what Skydive AI costs, which ChatGPT plan includes it, whether it works in your region, and use a free in-browser tool instead of paying.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#f4f5f7",
-  "theme_color": "#f4f5f7",
+  "background_color": "#0b1a20",
+  "theme_color": "#0b1a20",
   "icons": [
     {
       "src": "/favicon.svg",

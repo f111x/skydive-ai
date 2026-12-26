@@ -9,27 +9,30 @@
 */
 
 :root {
-  /* colour */
-  --bg: #f4f5f7;
-  --surface: #ffffff;
-  --surface-alt: #ffffff;
-  --text: #16181d;
-  --ink2: #454b55;
-  --ink3: #5f6773;
-  --line: #dde1e6;
-  --accent: #c62828;
-  --accent-soft: #fdecea;
-  --accent-ink: #a31f1f;
-  --accent-line: #b23a3a;
-  --ink-on-accent: #ffffff;
-  --focus: #a31f1f;
+  /* colour — the reading bench in a dark room (design direction tokens) */
+  --bg: #0b1a20;
+  --surface: #132a31;
+  --surface-alt: #1a3a43;
+  --text: #eaf4f2;
+  --ink2: #b9cecd;
+  --ink3: #8fa6a5;
+  --line: #2c4e57;
+  --edge: #5b7f86;
+  --accent: #ffc24a;
+  --accent-soft: #1f3f48;
+  --accent-ink: #ffc24a;
+  --accent-line: #d99b23;
+  --accent-hover: #ffd06e;
+  --ink-on-accent: #0b1a20;
+  --focus: #ffc24a;
+  --mint: #6fd3c4;
 
   /* shape */
   --radius: 10px;
   --radius-lg: 14px;
 
   /* type */
-  --font-display: "Manrope", "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Anybody", "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
   --font-body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
   --font-mono: "IBM Plex Mono", "SFMono-Regular", Menlo, monospace;
 
@@ -223,7 +226,7 @@ code, pre, .mono {
   gap: 6px;
   min-height: 44px;
   padding: 0 var(--s3);
-  border: 1px solid var(--line);
+  border: 1px solid var(--edge);
   border-radius: var(--radius);
   background: var(--surface);
   color: var(--ink2);
@@ -319,7 +322,7 @@ code, pre, .mono {
     min-width: 44px;
     min-height: 44px;
     padding: 0 var(--s3);
-    border: 1px solid var(--line);
+    border: 1px solid var(--edge);
     border-radius: var(--radius);
     background: var(--surface);
     color: var(--ink2);
@@ -373,11 +376,11 @@ code, pre, .mono {
 }
 
 .ss-primary:hover:not([aria-disabled="true"]) {
-  background: var(--accent-ink);
+  background: var(--accent-hover);
 }
 
 .ss-primary:active:not([aria-disabled="true"]) {
-  background: #7f1616;
+  background: #c98d1f;
   transform: translateY(1px);
 }
 
@@ -395,7 +398,7 @@ code, pre, .mono {
   min-height: 44px;
   padding: 0 var(--s4);
   background: var(--surface);
-  border-color: var(--line);
+  border-color: var(--edge);
   color: var(--ink3);
   font-size: var(--step--1);
   opacity: 1;
@@ -426,7 +429,7 @@ code, pre, .mono {
 }
 
 .ss-secondary:active {
-  background: #f7d9d6;
+  background: #0d1f26;
   transform: translateY(1px);
 }
 
@@ -477,7 +480,7 @@ select {
   width: 100%;
   min-height: 48px;
   padding: var(--s2) var(--s3);
-  border: 1px solid var(--line);
+  border: 1px solid var(--edge);
   border-radius: var(--radius);
   background: var(--surface);
   color: var(--text);
@@ -502,7 +505,7 @@ select:hover {
 select {
   appearance: none;
   padding-right: 40px;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23a31f1f' stroke-width='3'><path d='M6 9l6 6 6-6'/></svg>");
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23ffc24a' stroke-width='3'><path d='M6 9l6 6 6-6'/></svg>");
   background-repeat: no-repeat;
   background-position: right 14px center;
   cursor: pointer;
@@ -589,7 +592,7 @@ input[type="range"]::-moz-range-thumb {
   align-items: center;
   min-height: 44px;
   padding: 0 var(--s3);
-  border: 1px solid var(--line);
+  border: 1px solid var(--edge);
   border-radius: var(--radius);
   font-size: var(--step--1);
   font-weight: 700;
@@ -649,13 +652,13 @@ input[type="range"]::-moz-range-thumb {
 
 .ss-drop:hover {
   border-color: var(--accent-ink);
-  background: #fbe1de;
+  background: #24444e;
 }
 
 .ss-drop[data-over] {
   border-style: solid;
   border-color: var(--accent-ink);
-  background: #f8d8d4;
+  background: #26494f;
 }
 
 .ss-drop-text {
@@ -678,8 +681,8 @@ input[type="range"]::-moz-range-thumb {
 }
 
 .ss-drop.skydive-pick .ss-file:hover {
-  background: var(--accent-ink);
-  border-color: var(--accent-ink);
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
 }
 
 /* ---------- sections ---------- */
@@ -969,7 +972,7 @@ tbody tr:last-child td {
   position: absolute;
   border: 3px solid var(--accent);
   border-radius: 6px;
-  background: rgb(198 40 40 / 12%);
+  background: rgb(255 194 74 / 14%);
   pointer-events: none;
   animation: skydive-in 320ms ease-out both;
 }

@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-26T19:20:30.603Z",
+  "assets": {
+    "/images/stuck-at-the-screen.png": {
+      "path": "/images/stuck-at-the-screen.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "Close-up of a person leaning toward a computer screen with a focused, uncertain expression.",
+      "subjectTags": [
+        "person",
+        "computer screen",
+        "focused",
+        "close-up"
+      ],
+      "composition": "isolated-subject",
+      "textDensity": "none",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "atmospheric-background",
+        "gallery-media",
+        "decorative-texture"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-26T19:20:30.603Z",
+      "sourceEtag": "bc3a8fefd15f7904a96452fe9f72168f"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-26T19:20:30.603Z"
+  }
+}

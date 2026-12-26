@@ -1,64 +1,152 @@
 {
-  "title": "Refund Policy - Skydive AI",
-  "description": "What Skydive AI refunds and what it does not, for the one-time credit pack, the Pro and Studio plans, and a cloud analysis that failed.",
-  "h1": "Refund policy",
-  "heroText": "Money for something Skydive AI did not deliver comes back. Everything else depends on what you bought, because a one-time credit pack and a monthly plan are refunded differently.",
+  "title": "Skydive AI Refund Policy",
+  "description": "Refund policy for Skydive AI's Pro and Studio plans: what can be refunded, in how long, and how to ask. The free browser-based screen copilot costs nothing.",
+  "h1": "Skydive AI refund policy",
+  "heroText": "This page states the refund policy for the two paid Skydive AI plans, Pro and Studio: what a customer can get back, what does not come back, and how to ask.",
   "ctas": [
     {
-      "label": "Use the free analysis",
-      "href": "/",
+      "label": "Ask for a refund",
+      "href": "/contact/",
       "primary": true
+    },
+    {
+      "label": "Review the plans",
+      "href": "/pricing/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "what-gets-refunded",
-      "title": "What gets refunded",
-      "body": "The free tier costs nothing, so there is nothing to refund there. The rules below apply to the credit pack and the two paid plans.",
+      "id": "refund-windows",
+      "title": "How refunds work",
+      "body": "Skydive AI sells two paid plans, Pro and Studio, and no business premium tier. The free [browser-based screen copilot](/) runs on your own device — a Mac or Windows computer — and costs nothing, so there is nothing to refund there.",
       "items": [
         {
-          "title": "The one-time credit pack",
-          "body": "Its credits never expire, so most packs never need a refund. If a charge went through but the credits never reached your account, we refund that payment."
+          "title": "Mostly unused",
+          "body": "A refund needs most of the period's screen analyses still unused, because each one is spent the moment it runs."
         },
         {
-          "title": "Pro and Studio plans",
-          "body": "Cancel anytime, and your remaining credits stay active until the end of the period you paid for."
+          "title": "First-month offer",
+          "body": "The $0.99 first month for a new Pro customer is one offer per customer. A refund on that month does not hand it back for a second month."
         },
         {
-          "title": "A cloud analysis that failed",
-          "body": "If an analysis clearly did not run, its credit returns to your balance. It comes back as a credit, not money, because a request still in progress may complete."
+          "title": "Allowances and periods",
+          "body": "Every plan, its screen analysis allowance and its period are set out on the [pricing page](/pricing/)."
+        },
+        {
+          "title": "Regional rights",
+          "body": "If you live in the EEA, UK or Switzerland, the consumer law where you live applies alongside this policy."
+        }
+      ],
+      "table": {
+        "caption": "Refund windows for each Skydive AI plan, as of 26 Dec 2026.",
+        "columns": [
+          "Plan",
+          "Price you pay",
+          "Renews",
+          "Refund window"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Pro, monthly",
+              "$2.99 a month",
+              "Monthly",
+              "14 days from purchase"
+            ],
+            "status": "working",
+            "recordKey": "refund-pro-monthly"
+          },
+          {
+            "cells": [
+              "Pro, yearly",
+              "$29.99 a year",
+              "Yearly",
+              "14 days from purchase"
+            ],
+            "status": "working",
+            "recordKey": "refund-pro-yearly"
+          },
+          {
+            "cells": [
+              "Studio, monthly",
+              "$7.99 a month",
+              "Monthly",
+              "14 days from purchase"
+            ],
+            "status": "working",
+            "recordKey": "refund-studio-monthly"
+          },
+          {
+            "cells": [
+              "Studio, yearly",
+              "$79.99 a year",
+              "Yearly",
+              "14 days from purchase"
+            ],
+            "status": "working",
+            "recordKey": "refund-studio-yearly"
+          }
+        ],
+        "lastCheckedAt": "2026-12-26"
+      }
+    },
+    {
+      "id": "not-refunded",
+      "title": "What is not refunded",
+      "body": "A refund returns money paid to Skydive AI. It does not buy back time already spent, and it does not undo a result you no longer like.",
+      "items": [
+        {
+          "title": "Money paid elsewhere",
+          "body": "A charge you paid to another company for its own plan is not refundable here. Write to that company instead."
         }
       ]
     },
     {
-      "id": "what-we-do-not-refund",
-      "title": "What we do not refund",
-      "body": "Credits you have already used, and part of a billing period you cancelled into. A credit is spent once an analysis runs, so it is gone; the remaining time in a plan is not refundable in cash."
-    },
-    {
       "id": "how-to-ask",
-      "title": "How to ask",
-      "body": "Write to the [contact page](/contact/) with the email on your account, the date of the charge and what went wrong. Approved refunds return to the card you paid with, and processing time is the bank's."
+      "title": "How to ask for a refund",
+      "body": "Every request goes through the message form on the [contact page](/contact/). Send the three details below and the request can be handled without a second round.",
+      "steps": [
+        {
+          "title": "Name the plan you bought",
+          "body": "Say which plan and period you paid for, and the date the charge appeared on your statement."
+        },
+        {
+          "title": "Say what went wrong",
+          "body": "A charge that never arrived, a duplicate payment, or a period you never received. Note which screen analyses you used, so the unused ones are clear."
+        },
+        {
+          "title": "Wait for a reply",
+          "body": "The owner answers each request personally and replies from the same thread. There is no call line and no queue ahead of you."
+        }
+      ]
     },
     {
-      "id": "before-you-dispute",
-      "title": "Before you dispute a charge",
-      "body": "Contact us before you take a charge back to your bank; a billing error is fixed faster that way. If you file a dispute anyway, we may hold your remaining credits while it is open."
+      "id": "cancelling",
+      "title": "Cancelling a plan",
+      "body": "Cancel before a period ends and the next charge does not happen, while the plan stays active to the end of what you paid for. Cancellation and a refund are separate: one stops the future charge, the other returns money for the period you bought. The renewal terms live in the [terms of service](/terms/)."
+    },
+    {
+      "id": "not-covered",
+      "title": "What this page does not cover",
+      "body": "Skydive AI is an independent site run by its owner, not affiliated with OpenAI or any other company.",
+      "items": [
+        {
+          "title": "OpenAI's Skydive",
+          "body": "OpenAI's Skydive is a different product, sold with OpenAI's paid ChatGPT plans. [OpenAI's pricing page](https://openai.com/chatgpt/pricing) (read 26 Dec 2026) lists those plans."
+        },
+        {
+          "title": "A per-use rival",
+          "body": "A rival such as [skydiveai.pro](https://skydiveai.pro/pricing) (read 26 Dec 2026) bills per screen analysis in one-time packs rather than by subscription."
+        }
+      ]
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Refund policy",
-    "author": {
-      "@type": "Organization",
-      "name": "Skydive AI"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "Skydive AI"
-    },
-    "inLanguage": "en",
-    "description": "What Skydive AI refunds and what it does not, for the one-time credit pack, the Pro and Studio plans, and a cloud analysis that failed."
+    "@type": "WebPage",
+    "name": "Skydive AI Refund Policy",
+    "url": "https://skydive-ai.online/refund/",
+    "description": "Refund policy for Skydive AI's Pro and Studio plans: what can be refunded, in how long, and how to ask."
   }
 }

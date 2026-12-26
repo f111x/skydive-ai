@@ -12,8 +12,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Dropzone, Field, Fields, PrimaryAction, ToolFrame } from "@/components/Layout";
-import { capabilityRunners } from "@/lib/capabilities";
-import type { GuidanceRaw } from "@/lib/skydive-guidance-runner";
+import { runSkydiveGuidance, type GuidanceRaw } from "@/lib/skydive-guidance-runner";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 
 const CAPABILITY_ID = "skydive-guidance";
@@ -78,11 +77,15 @@ export default function SkydiveGuidanceTool({ t }: { t: UiStrings }) {
     if (phase === "working") return;
     if (!hasFile) {
       setEmptyTarget("file");
+      setErrorCode("missing_file");
+      setPhase("error");
       fileRef.current?.focus();
       return;
     }
     if (!hasInstruction) {
       setEmptyTarget("instruction");
+      setErrorCode("missing_instruction");
+      setPhase("error");
       instructionRef.current?.focus();
       return;
     }
@@ -96,7 +99,7 @@ export default function SkydiveGuidanceTool({ t }: { t: UiStrings }) {
       // The whole pipeline runs through the capability runner, so the product
       // and the capability contract share one implementation. The model loads
       // in the visitor's browser and nothing runs on a server.
-      const res = await capabilityRunners[CAPABILITY_ID](
+      const res = await runSkydiveGuidance(
         { screenshot: file, instruction, threshold: String(threshold) },
         {
           params: { instruction, threshold: String(threshold) },
@@ -151,6 +154,15 @@ export default function SkydiveGuidanceTool({ t }: { t: UiStrings }) {
     : !hasInstruction ? t.toolInstructionHint
     : null;
 
+  // One error line per cause, inside the result area the contract reads. A file
+  // error renders beside the drop zone; an instruction or model error renders
+  // here, where the result would be.
+  const errorMessage = phase === "error"
+    ? emptyTarget === "file" ? null
+      : emptyTarget === "instruction" ? t.toolNoInstructionError
+        : t.toolModelError
+    : null;
+
   const resultEl = result ? (
     <div className="skydive-result" data-tool-output="">
       <div className="skydive-canvas">
@@ -174,6 +186,13 @@ export default function SkydiveGuidanceTool({ t }: { t: UiStrings }) {
       </div>
       <div className="skydive-next">
         <h3 className="ss-h3">{t.toolResultHeading}</h3>
+        <ol className="skydive-marker-list">
+          {result.marked.map((m) => (
+            <li key={m.index}>
+              <strong>Marker {m.index}</strong> — {m.label} ({Math.round(m.score * 100)}%)
+            </li>
+          ))}
+        </ol>
         <p className="skydive-next-line">
           <strong>{t.toolNextStep}:</strong> {result.nextStep}
         </p>
@@ -191,6 +210,10 @@ export default function SkydiveGuidanceTool({ t }: { t: UiStrings }) {
         <button type="button" className="ss-secondary" onClick={startAgain}>{t.toolStartAgain}</button>
       </div>
     </div>
+  ) : errorMessage ? (
+    <div className="skydive-result skydive-result-error" data-tool-output="" role="alert">
+      <p className="ss-hint ss-error">{errorMessage}</p>
+    </div>
   ) : null;
 
   const inputEl = (
@@ -202,7 +225,8 @@ export default function SkydiveGuidanceTool({ t }: { t: UiStrings }) {
         file={
           <input
             ref={fileRef}
-            id="screenshot"
+            id="sdaFile"
+            data-tool-input="sdafile"
             type="file"
             accept="image/png,image/jpeg"
             aria-describedby="screenshot-hint"
@@ -229,10 +253,11 @@ export default function SkydiveGuidanceTool({ t }: { t: UiStrings }) {
           <input
             ref={instructionRef}
             id="instruction"
+            data-tool-input="instruction"
             type="text"
             value={instruction}
             placeholder={t.toolInstructionPlaceholder}
-            onChange={(e) => { setInstruction(e.target.value); if (e.target.value.trim()) setEmptyTarget(null); }}
+            onChange={(e) => { const v = e.target.value; setInstruction(v); if (v.trim()) { setEmptyTarget(null); if (phase === "error") { setErrorCode(null); setPhase("idle"); } } }}
             aria-invalid={emptyTarget === "instruction" ? true : undefined}
           />
         </Field>
@@ -278,7 +303,7 @@ export default function SkydiveGuidanceTool({ t }: { t: UiStrings }) {
   ) : null;
 
   return (
-    <div className="skydive-tool-wrap" data-capability={CAPABILITY_ID} data-operation={OPERATION}>
+    <div className="skydive-tool-wrap" data-tool="screen-read" data-capability={CAPABILITY_ID} data-state={phase === "success" ? "ready" : phase}>
       <ToolFrame
         id="guidance"
         label={t.toolScreenshotLabel}
@@ -290,7 +315,6 @@ export default function SkydiveGuidanceTool({ t }: { t: UiStrings }) {
         error={errorCode ?? undefined}
       >
         {progressEl}
-        {phase === "error" ? <p className="ss-hint ss-error" role="alert">{t.toolModelError}</p> : null}
         {result && !result.hasMatch ? <p className="ss-hint">{t.toolNoMatch}</p> : null}
       </ToolFrame>
     </div>

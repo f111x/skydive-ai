@@ -1,96 +1,68 @@
 {
-  "title": "Skydive AI Contact: Report a Wrong Marker or a Billing Question",
-  "description": "Write to Skydive AI about a marker that looks wrong, a screen it could not guide you through, or a Pro or Studio billing question. Include the instruction you typed.",
+  "title": "Contact Skydive AI",
+  "description": "Write about a read that looks wrong, a missing feature, a billing question or a deletion request. Say what you used and what you expected.",
   "h1": "Contact Skydive AI",
-  "heroText": "Every message goes to the owner of this site through the form on this page. Write what the tool got wrong and what you expected instead; the message is not left in a queue.",
+  "heroText": "Write from the form below. The message stays with the owner of this site, and a reply goes back to the address you give.",
   "ctas": [
     {
-      "label": "Send the details",
+      "label": "Send my message",
       "href": "/contact/",
       "primary": true
     }
   ],
   "sections": [
     {
-      "id": "write-about",
+      "id": "what-to-write-about",
       "title": "What to write about",
-      "body": "Four questions get answered, and one request that is handled the same way.",
+      "body": "Four things reach this site's owner, and each has a short form to make it actionable.",
       "items": [
         {
-          "title": "A marker that looks wrong",
-          "body": "The number landed on the wrong control, or a step it gave you does not match your screen."
+          "title": "A read that looks wrong",
+          "body": "Send the screenshot you used, the instruction you typed, and what you expected to see instead. That is what lets a wrong read get fixed."
         },
         {
-          "title": "A screen it could not guide you through",
-          "body": "A dense menu, an icon-only toolbar, or a control with no label at all."
+          "title": "A missing feature",
+          "body": "Say the job you were doing and the step that was missing, so it can be judged against what the tool already does."
         },
         {
-          "title": "A feature you needed",
-          "body": "A step the tool should take next, a format you could not get out, or a screen it should handle."
-        },
-        {
-          "title": "A billing question",
-          "body": "A charge on a Pro or Studio [plan](/pricing/), a credit balance you disagree with, or a pack you bought and cannot find."
+          "title": "A billing or plan question",
+          "body": "Say which plan you took and what the question is. The [plans](/pricing/) list what each one includes, and billing details stay with the hosted checkout."
         },
         {
           "title": "A privacy or deletion request",
-          "body": "What to remove about how a screenshot was handled. The rules are in the [privacy policy](/privacy/), and the request costs nothing."
+          "body": "Say what you want deleted and the account it belongs to. The [privacy policy](/privacy/) says what is kept and for how long."
         }
       ]
     },
     {
-      "id": "what-to-include",
-      "title": "What to include",
-      "body": "Three lines make a message actionable. Skip them and the tool cannot reproduce what you saw.",
+      "id": "what-the-form-cannot-help-with",
+      "title": "What this form cannot help with",
+      "body": "Three kinds of question belong somewhere else, and it saves time to say so.",
       "items": [
         {
-          "title": "The instruction you typed",
-          "body": "Word for word, since [the tool](/) follows that line."
+          "title": "OpenAI's product",
+          "body": "Questions about Skydive inside the ChatGPT desktop app go to OpenAI, not here. This site is independent and not affiliated."
         },
         {
-          "title": "The result you expected",
-          "body": "Which control you wanted numbered, and what the next step should have been."
+          "title": "Someone else's account",
+          "body": "Plans, charges and seats belong to whoever sells them. This site cannot see them, change them or refund them."
         },
         {
-          "title": "A screenshot if you are willing",
-          "body": "Free runs never upload a file, so attach one here only if you want us to look at that exact screen. It is not required."
-        },
-        {
-          "title": "For billing, the plan and the date",
-          "body": "Which plan was charged and when, so the charge can be matched to your account."
+          "title": "Clicks you would like it to make",
+          "body": "The tool does not operate your computer, so there is nothing here to schedule, automate or run for you."
         }
       ]
     },
     {
-      "id": "cannot-help",
-      "title": "What this form does not handle",
-      "body": "Two boundaries, so you do not wait on an answer that is not coming.",
-      "items": [
-        {
-          "title": "It will not click for you",
-          "body": "The tool numbers and explains; it does not take your mouse or run a step on your machine. A request to do that is a design choice, not a bug."
-        },
-        {
-          "title": "It is not support for other products",
-          "body": "Questions about OpenAI's own plans, or about another vendor's desktop app, go to that vendor. This site is independent of both."
-        },
-        {
-          "title": "One way in, one way out",
-          "body": "The form is the only way to reach the site, and a reply goes to the address you type into it."
-        }
-      ]
-    },
-    {
-      "id": "send-it",
-      "title": "Send it now",
-      "body": "The form is beside these notes. Send the details."
+      "id": "what-happens-next",
+      "title": "What happens next",
+      "body": "Messages go to the owner of this site, who reads them and replies to the address you gave. Attach the screenshot when a read is the issue, and say what you expected."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "ContactPage",
+    "@type": "WebPage",
     "name": "Contact Skydive AI",
-    "url": "https://site.example/contact/",
-    "description": "Contact the owner of Skydive AI about a wrong marker, a missing feature or a billing question."
+    "url": "https://skydive-ai.online/contact/"
   }
 }
