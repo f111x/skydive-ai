@@ -3,7 +3,7 @@ import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import type { PageSection } from "@/lib/content";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
-import { BackToTool, FaqList, PageShell, RenderSections } from "./SharedBlocks";
+import { BackToTool, FaqList, PageShell, RenderSections, rich, Section } from "./SharedBlocks";
 import SkydiveGuidanceTool from "./SkydiveGuidanceTool";
 
 // The home page: the tool is the first screen (one compact headline line
@@ -26,16 +26,25 @@ export default function HomePage({ content, config }: NativeRouteProps) {
         </HeroTool>
 
         <PageShell>
-          <RenderSections sections={sections} />
-
-          {faq.length > 0 ? (
-            <section className="ss-section ss-faq-section" aria-labelledby="faq-title">
-              <div className="ss-body">
-                <h2 className="ss-h2" id="faq-title">Questions</h2>
-              </div>
-              <FaqList items={faq} />
-            </section>
-          ) : null}
+          <RenderSections
+            sections={sections}
+            render={(section, index) => {
+              // The questions get the copy's own section heading (one heading, one
+              // id) with the list of answers inside the same section.
+              if (section.id === "faq") {
+                return (
+                  <section id="faq" className="ss-section ss-faq-section" aria-labelledby="faq-title">
+                    <div className="ss-body">
+                      <h2 className="ss-h2" id="faq-title">{section.title}</h2>
+                      {section.body ? <p>{rich(section.body)}</p> : null}
+                    </div>
+                    <FaqList items={faq} />
+                  </section>
+                );
+              }
+              return <Section section={section} index={index} />;
+            }}
+          />
 
           <BackToTool label={closingLabel} href={backToTool} />
         </PageShell>

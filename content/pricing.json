@@ -5,37 +5,9 @@
   "heroText": "These plans are for people who want a stronger cloud read of a screenshot than the read on their own device gives. That read runs on this site's server, and the marking tool stays free on your own machine — [run it now](/) before you decide.",
   "ctas": [
     {
-      "label": "Start Pro at $0.99",
-      "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "pro"
-    },
-    {
-      "label": "Start Studio at $7.99",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio"
-    },
-    {
-      "label": "Start Pro yearly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pro-annual"
-    },
-    {
-      "label": "Start Studio yearly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio-annual"
-    },
-    {
       "label": "Use the free tool",
       "href": "/",
-      "primary": false
+      "primary": true
     }
   ],
   "sections": [

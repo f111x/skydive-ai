@@ -303,7 +303,7 @@ export default function SkydiveGuidanceTool({ t }: { t: UiStrings }) {
   ) : null;
 
   return (
-    <div className="skydive-tool-wrap" data-tool="screen-read" data-capability={CAPABILITY_ID} data-state={phase === "success" ? "ready" : phase}>
+    <div className="skydive-tool-wrap" data-tool="screen-read" data-capability={CAPABILITY_ID} data-operation={OPERATION} data-state={phase === "success" ? "ready" : phase}>
       <ToolFrame
         id="guidance"
         label={t.toolScreenshotLabel}

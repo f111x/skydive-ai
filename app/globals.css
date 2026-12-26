@@ -24,6 +24,12 @@
   --accent-line: #d99b23;
   --accent-hover: #ffd06e;
   --ink-on-accent: #0b1a20;
+  /* the kit reads --on-accent for text and border on the accent ground (app/frame.css
+     515, 772, 783): its fallback is Canvas, white, which sits at 1.6:1 on the amber
+     --accent and fails WCAG AA on the pricing page's checked billing label. This is the
+     site's own dark ink on the amber, about 11:1, the same value --ink-on-accent already
+     carries for text written straight onto an accent ground. */
+  --on-accent: #0b1a20;
   --focus: #ffc24a;
   --mint: #6fd3c4;
 

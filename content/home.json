@@ -17,7 +17,7 @@
   ],
   "sections": [
     {
-      "id": "tool",
+      "id": "what-a-read-gives",
       "title": "What one read takes and gives back",
       "body": "One read takes a screenshot and a line of instruction, and gives back three things you can act on.",
       "items": [
