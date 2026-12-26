@@ -212,6 +212,33 @@
     "copyContractRef": "copy:e02f71c36a635e5586a73dea9dc70ff774ae9bd4a7aef5eb7f7d3c81e9eb1bc2",
     "verdict": "not_applicable",
     "lastModified": "2026-12-26"
+  },
+  {
+    "path": "/skydive-ai-alternatives/",
+    "contentKey": "alternatives",
+    "title": "Skydive AI alternatives: six screen-reader brands, one side-by-side check",
+    "description": "How Skydive AI compares with the screen-reader tools people usually mean when they say the name: what each shares, where it differs, which is free, and how the comparison was checked.",
+    "index": true,
+    "canonical": "/skydive-ai-alternatives/",
+    "navLabel": "Alternatives",
+    "role": "article_guide",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/skydive-ai-alternatives/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-26"
   }
 ],
   "nav": [

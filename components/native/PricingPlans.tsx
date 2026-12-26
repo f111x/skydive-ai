@@ -1,119 +1,107 @@
 "use client";
 
-import { useState } from "react";
+import { PlanCard, Plans } from "@/components/Layout";
 
-// The plan cards on the pricing page. Prices, allowances and the checkout
-// plan ids come from the approved pricing contract; the descriptive bodies
-// come from the approved copy (content/pricing.json). A monthly/annual toggle
-// only switches which set of subscription cards shows — both sets stay in the
-// page's HTML, and each paid plan's call to action goes straight to that
-// plan's checkout.
+// The plan cards on the pricing page. Names, prices, terms and allowances come
+// from the approved pricing contract (content/pricing.json); the descriptive
+// bodies come from the same approved copy. A monthly/annual toggle only
+// switches which set of subscription cards shows — both sets stay in the
+// page's HTML. The site is a free-first launch and payment is not live yet, so
+// no checkout control is shown: the paid cards say the cloud read runs on this
+// site's server when it ships, and the one path to a real result is the free
+// tool on the home page.
 type CopyItem = { title: string; body: string };
 type Cta = { label: string; href: string; primary?: boolean };
 
-const PLANS: {
-  id: string;
-  name: string;
-  monthly: string;
-  annual: string;
-  billed: string;
-  checkout: string;
-  checkoutAnnual: string;
-  offer: string;
-  offerAnnual: string;
-  badge?: string;
-}[] = [
-  {
-    id: "pro",
-    name: "Pro",
-    monthly: "$18",
-    annual: "$15",
-    billed: "$180 billed yearly",
-    checkout: "/api/pay/checkout?plan=pro",
-    checkoutAnnual: "/api/pay/checkout?plan=pro-annual",
-    offer: "pro",
-    offerAnnual: "pro-annual",
-    badge: "Recommended",
-  },
-  {
-    id: "studio",
-    name: "Studio",
-    monthly: "$45",
-    annual: "$37.50",
-    billed: "$450 billed yearly",
-    checkout: "/api/pay/checkout?plan=studio",
-    checkoutAnnual: "/api/pay/checkout?plan=studio-annual",
-    offer: "studio",
-    offerAnnual: "studio-annual",
-  },
+const FREE_FEATURES = [
+  "Numbered markers on your screenshot",
+  "The next step written out, and a copyable script",
+  "As many device reads as you like",
+  "No install and no account",
 ];
 
-export default function PricingPlans({ copy, ctas }: { copy: CopyItem[]; ctas: Cta[] }) {
-  const [annual, setAnnual] = useState(false);
+const CLOUD_FEATURES = [
+  "A stronger cloud read of the same screenshot",
+  "30 cloud screen analyses a month",
+  "A marked-up image export",
+  "The copyable script",
+];
+
+const STUDIO_FEATURES = [
+  "A stronger cloud read of the same screenshot",
+  "120 cloud screen analyses a month",
+  "Cloud reads ahead of the general queue",
+  "A marked-up image export",
+];
+
+const PAID_NOTE = "The cloud read runs on this site's server when it ships.";
+
+export default function PricingPlans({ copy }: { copy: CopyItem[]; ctas: Cta[] }) {
   const byTitle = new Map(copy.map((c) => [c.title, c.body]));
-  const freeCta = ctas.find((c) => c.href === "/")?.label ?? "Use it free";
 
   return (
-    <div className="pricing-wrap">
-      <div className="ss-plan-periods" role="radiogroup" aria-label="Billing period">
-        <label>
-          <input type="radio" name="billing" value="month" checked={!annual} onChange={() => setAnnual(false)} />
-          Monthly
-        </label>
-        <label>
-          <input type="radio" name="billing" value="year" checked={annual} onChange={() => setAnnual(true)} />
-          Yearly <span>save 17%</span>
-        </label>
-      </div>
+    <Plans
+      periods={{ month: "Monthly", year: "Yearly" }}
+      defaultPeriod="month"
+    >
+      <PlanCard
+        name="Free"
+        price="$0"
+        period="per month"
+        features={FREE_FEATURES}
+        action={<a className="btn btn-secondary" href="/">Use the free tool</a>}
+      >
+        <p className="plan-note">{byTitle.get("Free") ?? "A real result on your own device."}</p>
+      </PlanCard>
 
-      <div className="plan-grid">
-        <article className="plan-card">
-          <p className="plan-name">Free</p>
-          <p className="plan-price">
-            <span className="plan-amount">$0</span>
-            <span className="plan-period">per month</span>
-          </p>
-          <p className="plan-body">{byTitle.get("Free") ?? "A real result on your own device."}</p>
-          <ul className="plan-features">
-            <li>On-device analysis</li>
-            <li>Numbered markers and a next-step line</li>
-            <li>No sign-in and no card</li>
-          </ul>
-          <a className="plan-cta plan-cta-secondary" href="/">
-            {freeCta}
-          </a>
-        </article>
+      <PlanCard
+        name="Pro"
+        price={<>$0.99 <s className="plan-strike">$2.99</s></>}
+        period="first month"
+        terms="then $2.99 a month"
+        features={CLOUD_FEATURES}
+        featured
+        billing="month"
+      >
+        <p className="plan-note">{byTitle.get("Pro · Recommended") ?? ""}</p>
+        <p className="plan-soon">{PAID_NOTE}</p>
+      </PlanCard>
 
-        {PLANS.map((p) => (
-          <article className="plan-card plan-card-paid" key={p.id}>
-            {p.badge && <p className="plan-badge">{p.badge}</p>}
-            <p className="plan-name">{p.name}</p>
-            <p className="plan-price">
-              <span className="plan-amount" hidden={annual}>{p.monthly}</span>
-              <span className="plan-amount" hidden={!annual}>{p.annual}</span>
-              <span className="plan-period">per month</span>
-            </p>
-            <p className="plan-billed" hidden={!annual}>{p.billed}</p>
-            <p className="plan-body">{byTitle.get(p.name) ?? ""}</p>
-            <p className="plan-cta plan-cta-soon">Coming soon</p>
-          </article>
-        ))}
+      <PlanCard
+        name="Pro"
+        price="$2.50"
+        period="a month"
+        terms="billed $29.99 yearly · save 16%"
+        features={CLOUD_FEATURES}
+        featured
+        billing="year"
+      >
+        <p className="plan-note">{byTitle.get("Pro yearly") ?? ""}</p>
+        <p className="plan-soon">{PAID_NOTE}</p>
+      </PlanCard>
 
-        <article className="plan-card plan-card-pack">
-          <p className="plan-name">30 credits</p>
-          <p className="plan-price">
-            <span className="plan-amount">$8</span>
-            <span className="plan-period">once, no renewal</span>
-          </p>
-          <p className="plan-body">{byTitle.get("30 credits") ?? "A one-time pack, when one screen is all you need."}</p>
-          <ul className="plan-features">
-            <li>30 cloud analyses</li>
-            <li>Credits never expire</li>
-            <li>No subscription</li>
-          </ul>
-          <p className="plan-cta plan-cta-soon">Coming soon</p>
-        </article>
-      </div>
-    </div>
+      <PlanCard
+        name="Studio"
+        price="$7.99"
+        period="per month"
+        features={STUDIO_FEATURES}
+        billing="month"
+      >
+        <p className="plan-note">{byTitle.get("Studio") ?? ""}</p>
+        <p className="plan-soon">{PAID_NOTE}</p>
+      </PlanCard>
+
+      <PlanCard
+        name="Studio"
+        price="$6.67"
+        period="a month"
+        terms="billed $79.99 yearly · save 17%"
+        features={STUDIO_FEATURES}
+        billing="year"
+      >
+        <p className="plan-note">{byTitle.get("Studio yearly · Best value") ?? ""}</p>
+        <p className="plan-soon">{PAID_NOTE}</p>
+      </PlanCard>
+    </Plans>
   );
 }

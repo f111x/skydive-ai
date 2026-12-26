@@ -1,1 +1,18 @@
-{}
+{
+  "/images/stuck-at-the-screen.png": {
+    "width": 867,
+    "height": 1300,
+    "variants": [
+      {
+        "src": "/images/derived/stuck-at-the-screen.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/stuck-at-the-screen.w480.webp",
+        "width": 480,
+        "format": "webp"
+      }
+    ]
+  }
+}

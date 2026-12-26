@@ -44,6 +44,15 @@ export function instructionPhrase(text: string): string {
   return firstLine;
 }
 
+/** The noun phrase the tool really searches for: the instruction with its polite
+ * and verb prefixes removed ("please find the Save button" -> "Save button"). */
+export function nounPhrase(text: string): string {
+  const phrase = instructionPhrase(text);
+  if (!phrase) return "";
+  const stripped = stripPolite(phrase).trim();
+  return stripped || phrase;
+}
+
 /** The zero-shot label set for an instruction. The original text is always
  * the first label, so a verbatim instruction ("find the red square") is one
  * of the candidates. Polite and verb prefixes are stripped to make the noun

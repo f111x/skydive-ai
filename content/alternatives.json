@@ -1,0 +1,146 @@
+{
+  "title": "Skydive AI Alternatives: The Free Browser Way to Mark Your Next Click",
+  "description": "Compare Skydive AI with the desktop Skydive app and other screen-guide tools. What each one costs, where it runs, and which one marks the control you meant without installing anything.",
+  "h1": "Skydive AI alternatives",
+  "heroText": "Skydive AI marks the control you meant on a screenshot and writes the next step, free in your browser. This page compares it with the other ways people get a screen guide.",
+  "ctas": [
+    {
+      "label": "Mark my screenshot",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See the plan prices",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "compare",
+      "title": "How the options compare",
+      "body": "Four ways to get a screen guide. The column that matters for most people is the last one: whether you can try it now, on the device in front of you.",
+      "table": {
+        "caption": "Screen-guide options side by side",
+        "columns": ["Option", "Where it runs", "Cost", "Marks the next click", "Tries it now"],
+        "rows": [
+          {
+            "cells": ["Skydive AI (this site)", "Any recent browser, no install", "Free, no account", "Yes, numbered markers", "Yes, on your own screenshot"]
+          },
+          {
+            "cells": ["OpenAI Skydive (desktop app)", "ChatGPT desktop app", "Included with ChatGPT Pro or Business Premium", "Yes, and it can click for you", "Needs a qualifying plan"]
+          },
+          {
+            "cells": ["skydiveai.pro", "Desktop only, Apple silicon", "Per analysis, paid", "Yes", "Needs an install and payment"]
+          },
+          {
+            "cells": ["A screenshot annotation tool", "Any device with a screenshot editor", "Free or in a suite", "No, you draw the marker yourself", "Yes, but you place it by hand"]
+          }
+        ],
+        "lastCheckedAt": "2026-12-26"
+      }
+    },
+    {
+      "id": "when-free",
+      "title": "When the free tool is enough",
+      "body": "The free read covers the case most people land on this site for: you can see the screen, you just cannot find the control.",
+      "items": [
+        {
+          "title": "One control on one screen",
+          "body": "A screenshot and a line like “find the Save button”. The read finds the control, numbers it and writes the next step, all in your browser."
+        },
+        {
+          "title": "No account and no upload",
+          "body": "Nothing is uploaded and no account is needed, so there is no sign-up to finish before the first answer."
+        },
+        {
+          "title": "Any device with a browser",
+          "body": "A recent desktop browser such as Chrome or Edge. No install, no Apple-silicon requirement, no plan check."
+        }
+      ]
+    },
+    {
+      "id": "when-paid",
+      "title": "When the cloud read earns its price",
+      "body": "The paid plans run a stronger model on this site's server. Two differences are worth naming, and the rest is in the [pricing contract](/pricing/).",
+      "items": [
+        {
+          "title": "What the device cannot resolve",
+          "body": "A busy screen with a small or faint control is where a cloud model reads what the free in-browser heuristic may miss."
+        },
+        {
+          "title": "A faster answer",
+          "body": "The cloud read answers in seconds on the site's own server, instead of on the visitor's device."
+        }
+      ]
+    },
+    {
+      "id": "desktop-app",
+      "title": "Why not the desktop app",
+      "body": "OpenAI's Skydive is a real and capable product, and this site says plainly what it is and what it is not.",
+      "items": [
+        {
+          "title": "It needs a qualifying plan",
+          "body": "Skydive ships with ChatGPT Pro, except in the EEA, the UK and Switzerland, and with a Business Premium seat. That is a real barrier for someone who just wants one screen answered."
+        },
+        {
+          "title": "It acts as well as reads",
+          "body": "Skydive can click, type and navigate. That is more than this site does, and it is also more than some people want from a second opinion."
+        },
+        {
+          "title": "This site is independent",
+          "body": "This site is not built, endorsed or operated by OpenAI. The name is descriptive and the tool is this site's own."
+        }
+      ]
+    },
+    {
+      "id": "pick",
+      "title": "Which one should I pick",
+      "body": "The short answer: if you can see the screen and only need one control named, start with the free tool here. If a busy screen defeats it, or you want an answer in seconds on a server, the paid plans are there. If you want Skydive itself to act as well as read, the desktop app is its own product.",
+      "items": [
+        {
+          "title": "Free first",
+          "body": "Try one screenshot on the free tool before you pay for anything. If it names the control, that is the whole job."
+        },
+        {
+          "title": "Pay only for what the free read cannot do",
+          "body": "A cloud read for a screen the device cannot resolve, or a faster answer, is what the paid plans are for."
+        },
+        {
+          "title": "The desktop app is a different product",
+          "body": "If you want automation — Skydive clicking and typing for you — that is the desktop app's job, not this site's."
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "Questions about the comparison",
+      "body": "Three things people ask when they compare the options."
+    },
+    {
+      "id": "start",
+      "title": "Mark your next screen",
+      "body": "The tool is at the top of the home page, and it takes a screenshot you already have."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is Skydive AI the same as OpenAI's Skydive?",
+      "answer": "No. This is an independent site with its own browser tool. OpenAI's Skydive is inside the ChatGPT desktop app and can act on your screen; this site only reads a screenshot you give it."
+    },
+    {
+      "question": "Can I use the free tool without paying for anything?",
+      "answer": "Yes. The free tool needs no account, no plan and no payment. There is no trial and no free credits for the cloud read, because the free read is the free path."
+    },
+    {
+      "question": "What if the desktop app is not available in my region?",
+      "answer": "Skydive ships with ChatGPT Pro except in the EEA, the UK and Switzerland. That is one reason this site exists: the browser tool runs wherever a browser runs."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Skydive AI Alternatives: The Free Browser Way to Mark Your Next Click",
+    "url": "https://skydive-ai.online/skydive-ai-alternatives/"
+  }
+}

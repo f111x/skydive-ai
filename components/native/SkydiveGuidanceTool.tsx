@@ -30,7 +30,7 @@ export default function SkydiveGuidanceTool({ t }: { t: UiStrings }) {
   const [instruction, setInstruction] = useState("");
   const [threshold, setThreshold] = useState(0.05);
   const [phase, setPhase] = useState<Phase>("idle");
-  const [stage, setStage] = useState<"model" | "detect">("model");
+  const [stage, setStage] = useState<"model" | "detect">("detect");
   const [progress, setProgress] = useState<number | null>(null);
   const [result, setResult] = useState<Result | null>(null);
   const [errorCode, setErrorCode] = useState<string | null>(null);

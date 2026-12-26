@@ -27,6 +27,7 @@ export type NativeRouteProps = {
   config: SiteConfig;
 };
 
+import AlternativesPage from "./AlternativesPage";
 import ContactPage from "./ContactPage";
 import CookiesPage from "./CookiesPage";
 import HomePage from "./HomePage";
@@ -43,4 +44,5 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/terms/": TermsPage,
   "/cookies/": CookiesPage,
   "/refund/": RefundPage,
+  "/skydive-ai-alternatives/": AlternativesPage,
 };
