@@ -31,7 +31,7 @@
             "cells": ["OpenAI Skydive (desktop app)", "ChatGPT desktop app", "Included with ChatGPT Pro or Business Premium", "Yes, and it can click for you", "Needs a qualifying plan"]
           },
           {
-            "cells": ["skydiveai.pro", "Desktop only, Apple silicon", "Per analysis, paid", "Yes", "Needs an install and payment"]
+            "cells": ["skydiveai.pro (a paid competitor)", "A recent Mac", "Per analysis, paid", "Yes", "No — it is paid"]
           },
           {
             "cells": ["A screenshot annotation tool", "Any device with a screenshot editor", "Free or in a suite", "No, you draw the marker yourself", "Yes, but you place it by hand"]
@@ -55,7 +55,7 @@
         },
         {
           "title": "Any device with a browser",
-          "body": "A recent desktop browser such as Chrome or Edge. No install, no Apple-silicon requirement, no plan check."
+          "body": "A phone, tablet or laptop browser such as Chrome, Safari or Edge. The read runs on the device you hold, on its CPU, so it takes about 15 seconds the first time on a screenshot this size, about a second when you go again, a little longer on a phone. No install, no Apple-silicon requirement, no plan check."
         }
       ]
     },

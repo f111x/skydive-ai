@@ -6,601 +6,339 @@
   "language": "en",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "Skydive AI: Free Screen Copilot That Marks Your Next Click",
-    "description": "Skydive AI marks the control you meant on a screenshot, then writes the next step and a copyable script. Free, no install, no sign-up, and nothing is uploaded.",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "Skydive AI",
-    "role": "home",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "bd889f5b04ca7315015f68efaff243efebcfa3bd18ad8118f099bfbdb0ea8375",
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:214c1e7a330d067807f78252eba832413e68c773f0490409bcb1076976874dca",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-26"
-  },
-  {
-    "path": "/pricing/",
-    "contentKey": "pricing",
-    "title": "Skydive AI Pricing: Free Tool, Paid Cloud Screen Analysis",
-    "description": "Skydive AI pricing: the marking tool is free in your browser. Cloud screen analysis is Pro at $2.99 a month for 30 reads, Studio at $7.99 for 120.",
-    "index": true,
-    "canonical": "/pricing/",
-    "navLabel": "Pricing",
-    "role": "pricing",
-    "routeArchetype": "pricing",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/pricing/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "d59bae8bf37bdfa0b61b04b98688d31085110985fc6129ea841a9b2793c10cb9",
-    "requiredStates": [
-      "plans_ready",
-      "checkout_unavailable_or_removed"
-    ],
-    "requiredActions": [
-      "inspect_plan_limits",
-      "select_plan_or_contact"
-    ],
-    "copyContractRef": "copy:05e703b713bc55cf6f750a6e0615a48186dc6f6733c0ca0a73ae75a4c91ffb0f",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-26"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "Contact Skydive AI",
-    "description": "Write about a read that looks wrong, a missing feature, a billing question or a deletion request. Say what you used and what you expected.",
-    "index": true,
-    "canonical": "/contact/",
-    "navLabel": "Contact",
-    "role": "contact",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "dce0997fdf832bd36045ac30128640d48c43bdfcf136e25a5ffd888da5356ddb",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:b5eba869b647ca450751a4cdee7e4761688eb2f706211385556a6480311f86b8",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-26"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "Privacy Policy — Skydive AI",
-    "description": "What Skydive AI handles, where the free read runs, what is kept and for how long, and how to ask for access, correction or deletion.",
-    "index": true,
-    "canonical": "/privacy/",
-    "navLabel": "Privacy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/privacy/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "788682c659ed59c87a8addd14057ff0f179089e8bd5441ef135406390092d359",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:b8c8ffde0a930663d9584f103cd6c641ffb778666b045359441c00f1943d5e89",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-26"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "Terms of Service — Skydive AI",
-    "description": "How to use the tool, what it is and is not, the limits on responsibility, how a plan ends, and the site's non-affiliation with the brands it names.",
-    "index": true,
-    "canonical": "/terms/",
-    "navLabel": "Terms",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/terms/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "f366e6805ed8bbb2afef10e7ee03e20f9590b94ab188cd89701458b388cea023",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:f12f05df81cbe7a4da6492f48f1f976fab1ba276733e7106742eb4cd84c1e6b7",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-26"
-  },
-  {
-    "path": "/cookies/",
-    "contentKey": "cookies",
-    "title": "Cookie Policy — Skydive AI",
-    "description": "Skydive AI sets no advertising or tracking cookies, only the ones sign-in and checkout need. What they are, and how to clear them.",
-    "index": false,
-    "canonical": "/cookies/",
-    "navLabel": "Cookies",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/cookies/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "b7ba6c3573fb692ca7b3d464635d3b46436d3cd212923206d8cbf311a13d2970",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:889970f45494a8e1895b32925f93d5fd4043d669e22bf36ecb292b342491f381",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-26"
-  },
-  {
-    "path": "/refund/",
-    "contentKey": "refund",
-    "title": "Skydive AI Refund Policy",
-    "description": "Refund policy for Skydive AI's Pro and Studio plans: what can be refunded, in how long, and how to ask. The free browser-based screen copilot costs nothing.",
-    "index": false,
-    "canonical": "/refund/",
-    "navLabel": "Refunds",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/refund/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "afeac90fd62840c4ee86fc61c13c3f43505154c3b7b366d212f377e795f52d53",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:e02f71c36a635e5586a73dea9dc70ff774ae9bd4a7aef5eb7f7d3c81e9eb1bc2",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-26"
-  },
-  {
-    "path": "/skydive-ai-alternatives/",
-    "contentKey": "alternatives",
-    "title": "Skydive AI alternatives: six screen-reader brands, one side-by-side check",
-    "description": "How Skydive AI compares with the screen-reader tools people usually mean when they say the name: what each shares, where it differs, which is free, and how the comparison was checked.",
-    "index": true,
-    "canonical": "/skydive-ai-alternatives/",
-    "navLabel": "Alternatives",
-    "role": "article_guide",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/skydive-ai-alternatives/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-26"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Skydive AI: Free Screen Copilot That Marks Your Next Click",
+      "description": "Skydive AI marks the control you meant on a screenshot, then writes the next step and a copyable script. Free, no install, no sign-up, and nothing is uploaded.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Skydive AI",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "bd889f5b04ca7315015f68efaff243efebcfa3bd18ad8118f099bfbdb0ea8375",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:214c1e7a330d067807f78252eba832413e68c773f0490409bcb1076976874dca",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-26"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Skydive AI Pricing: Free Tool, Paid Cloud Screen Analysis",
+      "description": "Skydive AI pricing: the marking tool is free in your browser. Cloud screen analysis is Pro at $2.99 a month for 30 reads, Studio at $7.99 for 120.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "d59bae8bf37bdfa0b61b04b98688d31085110985fc6129ea841a9b2793c10cb9",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:05e703b713bc55cf6f750a6e0615a48186dc6f6733c0ca0a73ae75a4c91ffb0f",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-26"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact Skydive AI",
+      "description": "Write about a read that looks wrong, a missing feature, a billing question or a deletion request. Say what you used and what you expected.",
+      "index": true,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "dce0997fdf832bd36045ac30128640d48c43bdfcf136e25a5ffd888da5356ddb",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:b5eba869b647ca450751a4cdee7e4761688eb2f706211385556a6480311f86b8",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-26"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Privacy Policy — Skydive AI",
+      "description": "What Skydive AI handles, where the free read runs, what is kept and for how long, and how to ask for access, correction or deletion.",
+      "index": true,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "788682c659ed59c87a8addd14057ff0f179089e8bd5441ef135406390092d359",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:b8c8ffde0a930663d9584f103cd6c641ffb778666b045359441c00f1943d5e89",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-26"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Terms of Service — Skydive AI",
+      "description": "How to use the tool, what it is and is not, the limits on responsibility, how a plan ends, and the site's non-affiliation with the brands it names.",
+      "index": true,
+      "canonical": "/terms/",
+      "navLabel": "Terms",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "f366e6805ed8bbb2afef10e7ee03e20f9590b94ab188cd89701458b388cea023",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:f12f05df81cbe7a4da6492f48f1f976fab1ba276733e7106742eb4cd84c1e6b7",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-26"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Cookie Policy — Skydive AI",
+      "description": "Skydive AI sets no advertising or tracking cookies, only the ones sign-in and checkout need. What they are, and how to clear them.",
+      "index": false,
+      "canonical": "/cookies/",
+      "navLabel": "Cookies",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cookies/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "b7ba6c3573fb692ca7b3d464635d3b46436d3cd212923206d8cbf311a13d2970",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:889970f45494a8e1895b32925f93d5fd4043d669e22bf36ecb292b342491f381",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-26"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "Skydive AI Refund Policy",
+      "description": "Refund policy for Skydive AI's Pro and Studio plans: what can be refunded, in how long, and how to ask. The free browser-based screen copilot costs nothing.",
+      "index": false,
+      "canonical": "/refund/",
+      "navLabel": "Refunds",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refund/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "afeac90fd62840c4ee86fc61c13c3f43505154c3b7b366d212f377e795f52d53",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:e02f71c36a635e5586a73dea9dc70ff774ae9bd4a7aef5eb7f7d3c81e9eb1bc2",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-26"
+    },
+    {
+      "path": "/skydive-ai-alternatives/",
+      "contentKey": "alternatives",
+      "title": "Skydive AI alternatives: six screen-reader brands, one side-by-side check",
+      "description": "How Skydive AI compares with the screen-reader tools people usually mean when they say the name: what each shares, where it differs, which is free, and how the comparison was checked.",
+      "index": true,
+      "canonical": "/skydive-ai-alternatives/",
+      "navLabel": "Alternatives",
+      "role": "article_guide",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/skydive-ai-alternatives/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-26"
+    }
+  ],
   "nav": [
-  {
-    "label": "Read a screenshot",
-    "href": "/"
-  },
-  {
-    "label": "Pricing",
-    "href": "/pricing/"
-  }
-],
+    {
+      "label": "Read a screenshot",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    }
+  ],
   "navGroups": [],
   "navMore": [],
   "design": {
-  "background": "#0b1a20",
-  "surface": "#132a31",
-  "text": "#eaf4f2",
-  "accent": "#ffc24a",
-  "font": "system-ui, sans-serif"
-},
-  "visual": {
-  "layoutArchetype": "A reading bench: the tool is the bench, one large card split",
-  "navigationModel": "One header row: the mark and wordmark at the left, three lin",
-  "heroComposition": "The first screen is the tool itself: one compact H1 line tha",
-  "radiusFamily": "Cards 18px, controls and script block 10px, marker badges ci",
-  "buttonGeometry": "Flat solid rounded rectangles, radius 10px, no shadow and no",
-  "surfaceTreatment": "Panels are one lightness step up from the ground (#132A31 on",
-  "backgroundTexture": "None: the ground is flat teal-ink. The only graphic anywhere",
-  "dataDisplay": "Figures, prices and the script block set in tabular IBM Plex",
-  "iconLanguage": "No icon set: the marker system (corner brackets, a numbered",
-  "sectionSequence": [
-    "tool-stage",
-    "what-this-is-and-what-is-free",
-    "how-it-reads",
-    "what-it-cannot-do",
-    "questions",
-    "back-to-the-tool"
-  ],
-  "density": "comfortable",
-  "motion": "subtle",
-  "motionMotifs": [
-    "the focus brackets draw in around a detected control, then t",
-    "the next-step line and the script block rise 8px and fade in",
-    "progress fills one bar left to right while the stage name ch"
-  ],
-  "typeScale": 1.5,
-  "headingWeight": 700,
-  "headingCase": "none",
-  "contentMeasure": 78,
-  "maxWidth": 1200,
-  "colors": {
     "background": "#0b1a20",
     "surface": "#132a31",
     "text": "#eaf4f2",
     "accent": "#ffc24a",
-    "secondary": "#6fd3c4",
-    "gradient": {
-      "angle": 150,
-      "from": "#282e25",
-      "to": "#544c2d"
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "A reading bench: the tool is the bench, one large card split",
+    "navigationModel": "One header row: the mark and wordmark at the left, three lin",
+    "heroComposition": "The first screen is the tool itself: one compact H1 line tha",
+    "radiusFamily": "Cards 18px, controls and script block 10px, marker badges ci",
+    "buttonGeometry": "Flat solid rounded rectangles, radius 10px, no shadow and no",
+    "surfaceTreatment": "Panels are one lightness step up from the ground (#132A31 on",
+    "backgroundTexture": "None: the ground is flat teal-ink. The only graphic anywhere",
+    "dataDisplay": "Figures, prices and the script block set in tabular IBM Plex",
+    "iconLanguage": "No icon set: the marker system (corner brackets, a numbered",
+    "sectionSequence": [
+      "tool-stage",
+      "what-this-is-and-what-is-free",
+      "how-it-reads",
+      "what-it-cannot-do",
+      "questions",
+      "back-to-the-tool"
+    ],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "the focus brackets draw in around a detected control, then t",
+      "the next-step line and the script block rise 8px and fade in",
+      "progress fills one bar left to right while the stage name ch"
+    ],
+    "typeScale": 1.5,
+    "headingWeight": 700,
+    "headingCase": "none",
+    "contentMeasure": 78,
+    "maxWidth": 1200,
+    "colors": {
+      "background": "#0b1a20",
+      "surface": "#132a31",
+      "text": "#eaf4f2",
+      "accent": "#ffc24a",
+      "secondary": "#6fd3c4",
+      "gradient": {
+        "angle": 150,
+        "from": "#282e25",
+        "to": "#544c2d"
+      },
+      "font": "\"IBM Plex Sans\",system-ui,sans-serif",
+      "headingFont": "\"Anybody\",\"IBM Plex Sans\",sans-serif"
     },
-    "font": "\"IBM Plex Sans\",system-ui,sans-serif",
-    "headingFont": "\"Anybody\",\"IBM Plex Sans\",sans-serif"
-  },
-  "variantDefaults": {
-    "hero": "one compact line reading as the tool's title, with nothing a",
-    "tool": "one large card split into the input on the left and the mark",
-    "table": "grouped rows under small headings, the recommended column ti",
-    "faq": "questions set at the body step, one open at a time",
-    "prose": "reading measure limited, anchored by its heading, no wall of",
-    "secondary": "outline button: transparent fill, 2px edge at the line tone,",
-    "select": "styled select with the site's own arrow, hover edge to mint,",
-    "slider": "styled range with a visible thumb and its current value show"
-  },
-  "aestheticDirection": "the reading bench in a dark room",
-  "customDialect": {
-    "space": {
-      "related": 1,
-      "group": 1.1,
-      "section": 1.25
+    "variantDefaults": {
+      "hero": "one compact line reading as the tool's title, with nothing a",
+      "tool": "one large card split into the input on the left and the mark",
+      "table": "grouped rows under small headings, the recommended column ti",
+      "faq": "questions set at the body step, one open at a time",
+      "prose": "reading measure limited, anchored by its heading, no wall of",
+      "secondary": "outline button: transparent fill, 2px edge at the line tone,",
+      "select": "styled select with the site's own arrow, hover edge to mint,",
+      "slider": "styled range with a visible thumb and its current value show"
     },
-    "headingTracking": "-0.01em",
-    "displayFloorBoost": 1,
-    "textureOpacity": 0,
-    "motion": {
-      "duration": 1,
-      "distance": 1,
-      "ease": "cubic-bezier(0.3,0,0.2,1)"
-    }
-  },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "It marks the control you meant.",
-    "lede": "Send in a screenshot and one short instruction, like \"find the Save button\", and read back the control you meant."
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
-  "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav",
-        "variant": "one row: the mark and wordmark at the left, three links grou"
+    "aestheticDirection": "the reading bench in a dark room",
+    "customDialect": {
+      "space": {
+        "related": 1,
+        "group": 1.1,
+        "section": 1.25
       },
-      {
-        "type": "hero",
-        "variant": "holds only the page's H1, one compact line that reads as the",
-        "emphasis": "lead"
-      },
-      {
-        "type": "tool",
-        "variant": "one large card split into the drop zone on the left and the",
-        "capability": "screen-read",
-        "motion": "the result pane is quiet until the read finishes, then the n"
-      },
-      {
-        "type": "prose",
-        "variant": "the short answer under the tool, one lead line plus one quie",
-        "source": "tool"
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 7,
-            "children": [
-              {
-                "type": "prose",
-                "source": "about"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 5,
-            "children": [
-              {
-                "type": "media",
-                "variant": "one quiet wide figure at the section's column width, no fram",
-                "source": "about"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "steps",
-        "variant": "three steps in the order the read happens, numbered plainly",
-        "source": "how-it-works"
-      },
-      {
-        "type": "prose",
-        "variant": "a lead item for the honest gap, then quiet items under the s",
-        "source": "limitations"
-      },
-      {
-        "type": "faq",
-        "variant": "one question open at a time, set at the body step",
-        "source": "faq"
-      },
-      {
-        "type": "actions",
-        "variant": "the page's one closing action, saying the tool's own verb an",
-        "source": "start"
-      },
-      {
-        "type": "footer"
+      "headingTracking": "-0.01em",
+      "displayFloorBoost": 1,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 1,
+        "distance": 1,
+        "ease": "cubic-bezier(0.3,0,0.2,1)"
       }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/pricing/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "the page headline and one line on what the charge buys, with",
-          "source": "plans",
-          "emphasis": "lead"
-        },
-        {
-          "type": "cards",
-          "variant": "three plan cards side by side, each with its name, its charg",
-          "source": "plans"
-        },
-        {
-          "type": "table",
-          "variant": "grouped rows under small headings, the recommended column ti",
-          "source": "comparison"
-        },
-        {
-          "type": "faq",
-          "variant": "billing, cancelling and refunds, collapsed",
-          "source": "faq"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "It marks the control you meant.",
+      "lede": "Send in a screenshot and one short instruction, like \"find the Save button\", and read back the control you meant."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
   },
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "the working message form with its status line, set first, be",
-          "source": "what-to-write-about"
-        },
-        {
-          "type": "prose",
-          "source": "what-the-form-cannot-help-with"
-        },
-        {
-          "type": "prose",
-          "source": "what-happens-next"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/privacy/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "prose",
-          "source": "what-we-handle"
-        },
-        {
-          "type": "prose",
-          "source": "retention"
-        },
-        {
-          "type": "prose",
-          "source": "your-rights"
-        },
-        {
-          "type": "prose",
-          "source": "who-runs-this"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/terms/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "prose",
-          "source": "acceptable-use"
-        },
-        {
-          "type": "prose",
-          "source": "what-it-is-and-is-not"
-        },
-        {
-          "type": "prose",
-          "source": "liability"
-        },
-        {
-          "type": "prose",
-          "source": "termination"
-        },
-        {
-          "type": "prose",
-          "source": "non-affiliation"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/cookies/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "prose",
-          "source": "what-we-set"
-        },
-        {
-          "type": "prose",
-          "source": "consent"
-        },
-        {
-          "type": "prose",
-          "source": "withdrawal"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/refund/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "prose",
-          "source": "refund-windows"
-        },
-        {
-          "type": "table",
-          "variant": "the refund window table exactly as the copy gives its column",
-          "source": "refund-windows"
-        },
-        {
-          "type": "prose",
-          "source": "not-refunded"
-        },
-        {
-          "type": "prose",
-          "source": "how-to-ask"
-        },
-        {
-          "type": "prose",
-          "source": "cancelling"
-        },
-        {
-          "type": "prose",
-          "source": "not-covered"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/": {
+  "composition": {
     "root": {
       "type": "shell",
       "children": [
@@ -675,373 +413,664 @@
         }
       ]
     }
-  }
-},
-  "capabilities": [],
-  "toolSpecs": [
-  {
-    "id": "screen-read",
-    "title": "Screen copilot read",
-    "jtbd": "Takes a screenshot (uploaded or shared) plus a short instruction such as \"find the Save button\", runs zero-shot object detection on the visitor's device, and renders numbered markers on the image, a next-step text, and a copyable script.",
-    "inputs": [
-      {
-        "id": "sdafile",
-        "kind": "file",
-        "label": "Screenshot",
-        "required": true
-      },
-      {
-        "id": "instruction",
-        "kind": "text",
-        "label": "Instruction",
-        "placeholder": "find the Save button",
-        "required": true
-      }
-    ],
-    "output": {
-      "label": "The marked screenshot",
-      "description": "The visitor's own screenshot with numbered marker badges (1, 2, …) drawn on the controls the instruction points at, one Next step line naming marker 1 in plain words, and a copyable script block with"
-    },
-    "acceptance": [
-      {
-        "id": "basic-read",
-        "given": {
-          "instruction": "find the white square"
-        },
-        "expect": [
+  },
+  "routeCompositions": {
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
           {
-            "kind": "contains",
-            "value": "Marker 1"
+            "type": "nav"
           },
           {
-            "kind": "contains",
-            "value": "Next step"
+            "type": "hero",
+            "variant": "the page headline and one line on what the charge buys, with",
+            "source": "plans",
+            "emphasis": "lead"
           },
           {
-            "kind": "not-contains",
-            "value": "No control found"
-          }
-        ],
-        "actions": [
-          {
-            "do": "upload",
-            "target": "sdaFile",
-            "fixture": "image-png"
+            "type": "cards",
+            "variant": "three plan cards side by side, each with its name, its charg",
+            "source": "plans"
           },
           {
-            "do": "click",
-            "target": "@primary"
+            "type": "table",
+            "variant": "grouped rows under small headings, the recommended column ti",
+            "source": "comparison"
           },
           {
-            "do": "wait-for",
-            "target": "[data-tool]",
-            "attr": "data-state",
-            "value": "ready",
-            "timeoutMs": 8000
+            "type": "faq",
+            "variant": "billing, cancelling and refunds, collapsed",
+            "source": "faq"
           },
           {
-            "do": "assert-text",
-            "target": "[data-tool-output]",
-            "contains": "Marker 1"
+            "type": "footer"
           }
         ]
-      },
-      {
-        "id": "missing-instruction",
-        "given": {
-          "instruction": ""
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "Write one short instruction"
-          },
-          {
-            "kind": "not-contains",
-            "value": "Marker 1"
-          }
-        ],
-        "actions": [
-          {
-            "do": "upload",
-            "target": "sdaFile",
-            "fixture": "image-png"
-          },
-          {
-            "do": "click",
-            "target": "@primary"
-          },
-          {
-            "do": "wait-for",
-            "target": "[data-tool]",
-            "attr": "data-state",
-            "value": "error",
-            "timeoutMs": 8000
-          },
-          {
-            "do": "assert-text",
-            "target": "[data-tool-output]",
-            "contains": "Write one short instruction"
-          }
-        ],
-        "expectedState": "error"
       }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "the working message form with its status line, set first, be",
+            "source": "what-to-write-about"
+          },
+          {
+            "type": "prose",
+            "source": "what-the-form-cannot-help-with"
+          },
+          {
+            "type": "prose",
+            "source": "what-happens-next"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "prose",
+            "source": "what-we-handle"
+          },
+          {
+            "type": "prose",
+            "source": "retention"
+          },
+          {
+            "type": "prose",
+            "source": "your-rights"
+          },
+          {
+            "type": "prose",
+            "source": "who-runs-this"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "prose",
+            "source": "acceptable-use"
+          },
+          {
+            "type": "prose",
+            "source": "what-it-is-and-is-not"
+          },
+          {
+            "type": "prose",
+            "source": "liability"
+          },
+          {
+            "type": "prose",
+            "source": "termination"
+          },
+          {
+            "type": "prose",
+            "source": "non-affiliation"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/cookies/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "prose",
+            "source": "what-we-set"
+          },
+          {
+            "type": "prose",
+            "source": "consent"
+          },
+          {
+            "type": "prose",
+            "source": "withdrawal"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/refund/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "prose",
+            "source": "refund-windows"
+          },
+          {
+            "type": "table",
+            "variant": "the refund window table exactly as the copy gives its column",
+            "source": "refund-windows"
+          },
+          {
+            "type": "prose",
+            "source": "not-refunded"
+          },
+          {
+            "type": "prose",
+            "source": "how-to-ask"
+          },
+          {
+            "type": "prose",
+            "source": "cancelling"
+          },
+          {
+            "type": "prose",
+            "source": "not-covered"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav",
+            "variant": "one row: the mark and wordmark at the left, three links grou"
+          },
+          {
+            "type": "hero",
+            "variant": "holds only the page's H1, one compact line that reads as the",
+            "emphasis": "lead"
+          },
+          {
+            "type": "tool",
+            "variant": "one large card split into the drop zone on the left and the",
+            "capability": "screen-read",
+            "motion": "the result pane is quiet until the read finishes, then the n"
+          },
+          {
+            "type": "prose",
+            "variant": "the short answer under the tool, one lead line plus one quie",
+            "source": "tool"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "about"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "media",
+                    "variant": "one quiet wide figure at the section's column width, no fram",
+                    "source": "about"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "steps",
+            "variant": "three steps in the order the read happens, numbered plainly",
+            "source": "how-it-works"
+          },
+          {
+            "type": "prose",
+            "variant": "a lead item for the honest gap, then quiet items under the s",
+            "source": "limitations"
+          },
+          {
+            "type": "faq",
+            "variant": "one question open at a time, set at the body step",
+            "source": "faq"
+          },
+          {
+            "type": "actions",
+            "variant": "the page's one closing action, saying the tool's own verb an",
+            "source": "start"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
+  "capabilities": [],
+  "toolSpecs": [
+    {
+      "id": "screen-read",
+      "title": "Screen copilot read",
+      "jtbd": "Takes a screenshot (uploaded or shared) plus a short instruction such as \"find the Save button\", runs zero-shot object detection on the visitor's device, and renders numbered markers on the image, a next-step text, and a copyable script.",
+      "inputs": [
+        {
+          "id": "sdafile",
+          "kind": "file",
+          "label": "Screenshot",
+          "required": true
+        },
+        {
+          "id": "instruction",
+          "kind": "text",
+          "label": "Instruction",
+          "placeholder": "find the Save button",
+          "required": true
+        }
+      ],
+      "output": {
+        "label": "The marked screenshot",
+        "description": "The visitor's own screenshot with numbered marker badges (1, 2, …) drawn on the controls the instruction points at, one Next step line naming marker 1 in plain words, and a copyable script block with"
+      },
+      "acceptance": [
+        {
+          "id": "basic-read",
+          "given": {
+            "instruction": "find the white square"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Marker 1"
+            },
+            {
+              "kind": "contains",
+              "value": "Next step"
+            },
+            {
+              "kind": "not-contains",
+              "value": "No control found"
+            }
+          ],
+          "actions": [
+            {
+              "do": "upload",
+              "target": "sdaFile",
+              "fixture": "image-png"
+            },
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait-for",
+              "target": "[data-tool]",
+              "attr": "data-state",
+              "value": "ready",
+              "timeoutMs": 8000
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-tool-output]",
+              "contains": "Marker 1"
+            }
+          ]
+        },
+        {
+          "id": "missing-instruction",
+          "given": {
+            "instruction": ""
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Write one short instruction"
+            },
+            {
+              "kind": "not-contains",
+              "value": "Marker 1"
+            }
+          ],
+          "actions": [
+            {
+              "do": "upload",
+              "target": "sdaFile",
+              "fixture": "image-png"
+            },
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait-for",
+              "target": "[data-tool]",
+              "attr": "data-state",
+              "value": "error",
+              "timeoutMs": 8000
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-tool-output]",
+              "contains": "Write one short instruction"
+            }
+          ],
+          "expectedState": "error"
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "The screenshot never leaves the device on the free read: detection, text recognition and the marker drawing all run inside the visitor's own tab, and nothing is stored after the tab closes."
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [
+      "dataset-query"
     ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "The screenshot never leaves the device on the free read: detection, text recognition and the marker drawing all run inside the visitor's own tab, and nothing is stored after the tab closes."
-  }
-],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":["dataset-query"],"toolPromises":["Takes a screenshot (uploaded or shared) plus a short instruction such as \"find the Save button\", runs zero-shot object detection on the visitor's device, and renders numbered markers on the image, a next-step text, and a copyable script."],"requiresAuth":true,"requiresBilling":false},
+    "toolPromises": [
+      "Takes a screenshot (uploaded or shared) plus a short instruction such as \"find the Save button\", runs zero-shot object detection on the visitor's device, and renders numbered markers on the image, a next-step text, and a copyable script."
+    ],
+    "requiresAuth": true,
+    "requiresBilling": false
+  },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {"reason":"accounts_missing","deferred":["google_sign_in"]},
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": "94c441bee48654e2f6817eb2d492b3c7e26f9b088d7c71b07c2a8631fbd0f330",
   "assetPlan": [
-  {
-    "path": "/images/stuck-at-the-screen.png",
-    "subject": "A person at their own computer screen, close in, looking at the screen rather than at the camera — the moment of not knowing which control to click.",
-    "purpose": "",
-    "alt": "A person at a laptop, looking at the screen.",
-    "source": "https://images.pexels.com/photos/6325911/pexels-photo-6325911.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/man-in-blue-crew-neck-shirt-using-macbook-6325911/",
-    "license": "pexels-license",
-    "attribution": "Vanessa Garcia via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/",
-    "sectionId": "about",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "Set as one quiet wide figure at the section's column width, with no frame, no overlay and no caption chip, so it reads as the visitor's own room rather than pro",
-    "caption": "The screen in front of them is the whole job: find the control, click it, move on."
-  },
-  {
-    "path": "/images/entities/tier-allowance.svg",
-    "subject": "Cloud screen analyses a month",
-    "purpose": "",
-    "alt": "Cloud screen analyses a month",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "tier-allowance",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/tier-reader.svg",
-    "subject": "What reads the screenshot",
-    "purpose": "",
-    "alt": "What reads the screenshot",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "tier-reader",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/tier-queue.svg",
-    "subject": "Where a cloud read is run",
-    "purpose": "",
-    "alt": "Where a cloud read is run",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "tier-queue",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/tier-export.svg",
-    "subject": "Export the marked image",
-    "purpose": "",
-    "alt": "Export the marked image",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "tier-export",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/tier-cancel.svg",
-    "subject": "Cancel any time",
-    "purpose": "",
-    "alt": "Cancel any time",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "tier-cancel",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/refund-pro-monthly.svg",
-    "subject": "Pro, monthly",
-    "purpose": "",
-    "alt": "Pro, monthly",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "refund-pro-monthly",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/refund-pro-yearly.svg",
-    "subject": "Pro, yearly",
-    "purpose": "",
-    "alt": "Pro, yearly",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "refund-pro-yearly",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/refund-studio-monthly.svg",
-    "subject": "Studio, monthly",
-    "purpose": "",
-    "alt": "Studio, monthly",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "refund-studio-monthly",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/refund-studio-yearly.svg",
-    "subject": "Studio, yearly",
-    "purpose": "",
-    "alt": "Studio, yearly",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "refund-studio-yearly",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  }
-],
+    {
+      "path": "/images/stuck-at-the-screen.png",
+      "subject": "A person at their own computer screen, close in, looking at the screen rather than at the camera — the moment of not knowing which control to click.",
+      "purpose": "",
+      "alt": "A person at a laptop, looking at the screen.",
+      "source": "https://images.pexels.com/photos/6325911/pexels-photo-6325911.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/man-in-blue-crew-neck-shirt-using-macbook-6325911/",
+      "license": "pexels-license",
+      "attribution": "Vanessa Garcia via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "about",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Set as one quiet wide figure at the section's column width, with no frame, no overlay and no caption chip, so it reads as the visitor's own room rather than pro",
+      "caption": "The screen in front of them is the whole job: find the control, click it, move on."
+    },
+    {
+      "path": "/images/entities/tier-allowance.svg",
+      "subject": "Cloud screen analyses a month",
+      "purpose": "",
+      "alt": "Cloud screen analyses a month",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "tier-allowance",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/tier-reader.svg",
+      "subject": "What reads the screenshot",
+      "purpose": "",
+      "alt": "What reads the screenshot",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "tier-reader",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/tier-queue.svg",
+      "subject": "Where a cloud read is run",
+      "purpose": "",
+      "alt": "Where a cloud read is run",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "tier-queue",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/tier-export.svg",
+      "subject": "Export the marked image",
+      "purpose": "",
+      "alt": "Export the marked image",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "tier-export",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/tier-cancel.svg",
+      "subject": "Cancel any time",
+      "purpose": "",
+      "alt": "Cancel any time",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "tier-cancel",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/refund-pro-monthly.svg",
+      "subject": "Pro, monthly",
+      "purpose": "",
+      "alt": "Pro, monthly",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "refund-pro-monthly",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/refund-pro-yearly.svg",
+      "subject": "Pro, yearly",
+      "purpose": "",
+      "alt": "Pro, yearly",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "refund-pro-yearly",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/refund-studio-monthly.svg",
+      "subject": "Studio, monthly",
+      "purpose": "",
+      "alt": "Studio, monthly",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "refund-studio-monthly",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/refund-studio-yearly.svg",
+      "subject": "Studio, yearly",
+      "purpose": "",
+      "alt": "Studio, yearly",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "refund-studio-yearly",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
   "recipeCss": "",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "screen-read"
+    "executableCapabilityIds": [
+      "screen-read"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Anybody:wght@400;700&display=swap"
   ],
-  "authE2E": false,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Anybody:wght@400;700&display=swap"],
   "ogImage": "/images/stuck-at-the-screen.png",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "Skydive AI",
-    "links": [
-      {
-        "label": "Read a screenshot",
-        "href": "/"
-      },
-      {
-        "label": "Alternatives",
-        "href": "/skydive-ai-alternatives/"
-      },
-      {
-        "label": "Contact",
-        "href": "/contact/"
-      }
+    {
+      "title": "Skydive AI",
+      "links": [
+        {
+          "label": "Read a screenshot",
+          "href": "/"
+        },
+        {
+          "label": "Alternatives",
+          "href": "/skydive-ai-alternatives/"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "Plans and refunds",
+      "links": [
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        },
+        {
+          "label": "Refunds",
+          "href": "/refund/"
+        }
+      ]
+    },
+    {
+      "title": "Fine print",
+      "links": [
+        {
+          "label": "Privacy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookies",
+          "href": "/cookies/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "An independent site run by its owner, not built, endorsed or operated by OpenAI — the name Skydive here describes the job. The free read runs on your own device and costs nothing; the plan prices are this site's own.",
+  "freeFirstLaunch": {
+    "reason": "accounts_missing",
+    "deferred": [
+      "google_sign_in"
     ]
   },
-  {
-    "title": "Plans and refunds",
-    "links": [
-      {
-        "label": "Pricing",
-        "href": "/pricing/"
-      },
-      {
-        "label": "Refunds",
-        "href": "/refund/"
-      }
-    ]
+  "analyticsTags": {
+    "ga4": "G-P74VSZM6MW",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "skydive-ai.online"
+    }
   },
-  {
-    "title": "Fine print",
-    "links": [
-      {
-        "label": "Privacy",
-        "href": "/privacy/"
-      },
-      {
-        "label": "Terms",
-        "href": "/terms/"
-      },
-      {
-        "label": "Cookies",
-        "href": "/cookies/"
-      }
-    ]
-  }
-],
-  "footerNote": "An independent site run by its owner, not built, endorsed or operated by OpenAI — the name Skydive here describes the job. The free read runs on your own device and costs nothing; the plan prices are this site's own."
+  "googleSiteVerification": "brRTGPjBxxXpeDt4lxxE6BqdsUBO9fnlfIgj15bYUGk"
 }
