@@ -49,7 +49,7 @@ export default function PricingPlans({ copy }: { copy: CopyItem[]; ctas: Cta[] }
         price="$0"
         period="per month"
         features={FREE_FEATURES}
-        action={<a className="btn btn-secondary" href="/">Use the free tool</a>}
+        action={<a className="ss-secondary" href="/">Use the free tool</a>}
       >
         <p className="plan-note">{byTitle.get("Free") ?? "A real result on your own device."}</p>
       </PlanCard>

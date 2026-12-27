@@ -79,7 +79,7 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
                   <span className="field-label">{t.contactMessageLabel}</span>
                   <textarea name="message" required rows={6} placeholder={t.contactMessagePlaceholder} />
                 </label>
-                <button className="btn btn-primary" type="submit" aria-busy={busy} disabled={busy}>
+                <button className="ss-primary" type="submit" aria-busy={busy} disabled={busy}>
                   {busy ? t.contactSending : t.contactSend}
                 </button>
                 <p className="contact-status" data-shipsite-status role="status" aria-live="polite">
