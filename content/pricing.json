@@ -113,7 +113,7 @@
     {
       "id": "faq",
       "title": "Billing questions",
-      "body": "Four questions on what a plan renews and how it ends."
+      "body": "Six questions: two on what Skydive costs and whether it is free, four on what a plan renews and how it ends."
     }
   ],
   "faq": [
@@ -132,6 +132,14 @@
     {
       "question": "What happens when my cloud allowance is used up?",
       "answer": "The cloud read stops and the device read keeps working, so nothing in your day breaks. Take a larger plan when you need more cloud reads, or go back to the device read."
+    },
+    {
+      "question": "Is Skydive AI free or paid?",
+      "answer": "This site's marking tool is free and needs no account, so you can run a read before you pay anything. The paid plans on this page only add a stronger cloud read of the same screenshot. OpenAI's own Skydive, the desktop product this site takes its name from, is not sold separately: it comes with a qualifying ChatGPT plan, and OpenAI's [Skydive page](https://openai.com/index/meet-skydive/) states which plans include it."
+    },
+    {
+      "question": "How much is Skydive AI?",
+      "answer": "On this site the tool is $0 and the paid plans are the prices listed above. For OpenAI's own Skydive, this site does not quote a figure it cannot keep current: the price is whatever the qualifying ChatGPT plan costs, and OpenAI's [help article](https://help.openai.com/en/articles/20001745) is the place to read it. Note the regions OpenAI lists as excluded for Pro: the EEA, the UK and Switzerland."
     }
   ],
   "schema": {
@@ -178,6 +186,22 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "The cloud read stops and the device read keeps working, so nothing in your day breaks. Take a larger plan when you need more cloud reads, or go back to the device read."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is Skydive AI free or paid?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "This site's marking tool is free and needs no account, so you can run a read before you pay anything. The paid plans on this page only add a stronger cloud read of the same screenshot. OpenAI's own Skydive, the desktop product this site takes its name from, is not sold separately: it comes with a qualifying ChatGPT plan, and OpenAI's Skydive page (https://openai.com/index/meet-skydive/) states which plans include it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How much is Skydive AI?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "On this site the tool is $0 and the paid plans are the prices listed above. For OpenAI's own Skydive, this site does not quote a figure it cannot keep current: the price is whatever the qualifying ChatGPT plan costs, and OpenAI's help article (https://help.openai.com/en/articles/20001745) is the place to read it. Note the regions OpenAI lists as excluded for Pro: the EEA, the UK and Switzerland."
             }
           }
         ]
