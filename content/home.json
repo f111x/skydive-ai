@@ -58,7 +58,7 @@
         },
         {
           "title": "Who this site is for",
-          "body": "People who pay for ChatGPT Pro or a Business Premium seat and want a second opinion on one screen, and people who want that help with no desktop app."
+          "body": "People who pay for ChatGPT Pro or a Business Premium seat and want a second opinion on one screen, and people who want that help with no desktop app. If you are weighing this against the desktop app, see the comparison of [Skydive AI alternatives](/skydive-ai-alternatives/)."
         },
         {
           "title": "What the site is not",
@@ -139,6 +139,14 @@
     {
       "question": "What happens if a control is cut off?",
       "answer": "The read works on what is in the picture, so a cropped or tiny control is the first thing to re-shoot. Take a tighter screenshot of that corner and run it again."
+    },
+    {
+      "question": "How much does Skydive AI cost?",
+      "answer": "The tool on this page is free and needs no account. The paid plans on this site add a stronger cloud read of the same screenshot, and the prices are listed on the [pricing page](/pricing/)."
+    },
+    {
+      "question": "Is Skydive AI free or paid?",
+      "answer": "Both exist: the browser read on this page is free with no sign-up, and the [paid plans](/pricing/) are only for the cloud read. You can use the free one as long as you like."
     }
   ],
   "schema": {
@@ -223,6 +231,22 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "The read works on what is in the picture, so a cropped or tiny control is the first thing to re-shoot. Take a tighter screenshot of that corner and run it again."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How much does Skydive AI cost?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The tool on this page is free and needs no account. The paid plans on this site add a stronger cloud read of the same screenshot, and the prices are listed on the pricing page."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is Skydive AI free or paid?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Both exist: the browser read on this page is free with no sign-up, and the paid plans are only for the cloud read. You can use the free one as long as you like."
             }
           }
         ]
