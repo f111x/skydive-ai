@@ -1415,6 +1415,17 @@ tbody tr:last-child td {
   color: var(--ink3);
 }
 
+/* The refund table's "Price you pay" header on a narrow screen: that column
+   keeps room for its words instead of stacking three deep (it sat on three
+   lines at 390px, 2026-12-26). The rule is scoped to that one column of that
+   one table, so other content tables are untouched, and the table's own
+   overflow box scrolls a table wider than the screen. */
+@media (max-width: 47.99rem) {
+  #refund-windows .data-table th:nth-child(2) {
+    min-inline-size: 8.375rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
