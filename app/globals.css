@@ -60,7 +60,7 @@
   --s6: 56px;
   --s7: 88px;
 
-  --measure: 72ch;
+  --measure: 60ch;
   --content: 1180px;
 }
 
@@ -714,6 +714,7 @@ input[type="range"]::-moz-range-thumb {
 
 .ss-lead {
   margin-top: var(--s2);
+  max-width: var(--measure);
   font-size: var(--step-1);
   color: var(--ink2);
   line-height: 1.55;
@@ -721,6 +722,20 @@ input[type="range"]::-moz-range-thumb {
 
 .ss-body {
   display: block;
+}
+
+.ss-body > p,
+.ss-step p,
+.ss-point p,
+.ss-faq-answer p,
+.plan-note,
+.plan-soon,
+.skydive-smallprint {
+  max-width: var(--measure);
+}
+
+.ss-hero-intro > * {
+  max-inline-size: var(--measure);
 }
 
 .ss-body[data-aside] {
@@ -768,8 +783,20 @@ input[type="range"]::-moz-range-thumb {
   gap: var(--s4);
 }
 
+.ss-points[data-columns="1"] { --point-cols: 1; }
 .ss-points[data-columns="2"] { --point-cols: 2; }
 .ss-points[data-columns="3"] { --point-cols: 3; }
+.ss-points[data-columns="2"][data-odd] > :last-child,
+.ss-plans-wrap:has(.ss-plan-periods input[value="month"]:checked) .ss-plans > .ss-plan:nth-last-child(1 of :not([data-billing="year"])):nth-child(odd of :not([data-billing="year"])),
+.ss-plans-wrap:has(.ss-plan-periods input[value="year"]:checked) .ss-plans > .ss-plan:nth-last-child(1 of :not([data-billing="month"])):nth-child(odd of :not([data-billing="month"])) {
+  grid-column: 1 / -1;
+}
+
+/* Plan cards carry a reading note under the price, so the site's plan grid
+   keeps two cards across at desktop width instead of four narrow ones. */
+.ss-plans {
+  grid-template-columns: repeat(auto-fit, minmax(min(30rem, 100%), 1fr));
+}
 
 @media (max-width: 900px) {
   .ss-points {
@@ -1399,7 +1426,7 @@ tbody tr:last-child td {
 }
 
 .footer-note {
-  max-width: var(--content);
+  max-width: var(--measure);
   margin-inline: auto;
   padding: 0 var(--s4) var(--s3);
   font-size: var(--step--1);

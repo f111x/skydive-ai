@@ -58,9 +58,7 @@ export default function AlternativesPage({ content }: NativeRouteProps) {
                     <TableDate table={section.table} />
                   </div>
                 ) : null}
-                {section.items && section.items.length > 0 ? (
-                  <ItemsList items={section.items} columns={colsFor(section.id, section.items.length)} />
-                ) : null}
+                {section.items && section.items.length > 0 ? <ItemsList items={section.items} /> : null}
               </section>
             );
           })}
@@ -69,12 +67,4 @@ export default function AlternativesPage({ content }: NativeRouteProps) {
       <SiteFooter />
     </>
   );
-}
-
-// The point grids vary by section so the page reads in rhythm, not in one
-// repeated row of cards: the two "what it is" sections sit three across, the
-// two "which one" sections two across, and a lone point keeps its own width.
-function colsFor(id: string, count: number): 2 | 3 | 4 {
-  if (id === "when-free" || id === "desktop-app") return 3;
-  return count === 1 ? 4 : 2;
 }

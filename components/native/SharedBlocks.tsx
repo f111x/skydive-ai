@@ -45,9 +45,13 @@ export function SectionBody({ children }: { children: ReactNode }) {
 }
 
 // A group of titled points. The copy writes each item as a title plus its body.
-export function ItemsList({ items, columns = 2 }: { items: { title: string; body: string }[]; columns?: 2 | 3 | 4 }) {
+// A single point keeps the whole row; a longer list sits two across and, when
+// the count is odd, its last point spans the row so no point sits alone.
+export function ItemsList({ items, columns }: { items: { title: string; body: string }[]; columns?: 1 | 2 | 3 | 4 }) {
+  const cols = columns ?? (items.length === 1 ? 1 : 2);
+  const odd = cols === 2 && items.length % 2 === 1;
   return (
-    <ul className="ss-points" data-columns={columns} aria-label={undefined}>
+    <ul className="ss-points" data-columns={cols} data-odd={odd ? "" : undefined} aria-label={undefined}>
       {items.map((item) => (
         <li key={item.title} className="ss-point">
           <h3 className="ss-point-title">{item.title}</h3>
