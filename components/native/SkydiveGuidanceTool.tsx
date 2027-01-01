@@ -227,6 +227,7 @@ export default function SkydiveGuidanceTool({ t }: { t: UiStrings }) {
             ref={fileRef}
             id="sdaFile"
             data-tool-input="sdafile"
+            name="sdaFile"
             type="file"
             accept="image/png,image/jpeg"
             aria-describedby="screenshot-hint"
