@@ -15,7 +15,7 @@ import { Dropzone, Field, Fields, PrimaryAction, ToolFrame } from "@/components/
 import { runSkydiveGuidance, type GuidanceRaw } from "@/lib/skydive-guidance-runner";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 
-const CAPABILITY_ID = "skydive-guidance";
+const CAPABILITY_ID = "screen-read";
 const OPERATION = "detect-and-mark";
 
 type Phase = "idle" | "working" | "success" | "error";
